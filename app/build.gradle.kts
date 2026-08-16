@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.pokedex"
+    namespace = "com.adalrodnun.pokedex"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.pokedex"
+        applicationId = "com.adalrodnun.pokedex"
         minSdk = 33
         targetSdk = 37
         versionCode = 1
