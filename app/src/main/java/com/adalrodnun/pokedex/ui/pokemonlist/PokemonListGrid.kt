@@ -1,0 +1,65 @@
+package com.adalrodnun.pokedex.ui.pokemonlist
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.adalrodnun.pokedex.domain.model.PokemonListItem
+import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
+
+@Composable
+fun PokemonListGrid(
+    uiState: PokemonListUiState,
+    onEvent: (PokemonListEvent) -> Unit
+) {
+    val gridState = rememberLazyGridState()
+
+    LazyVerticalGrid(
+        state = gridState,
+        columns = GridCells.Adaptive(120.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        items(uiState.pokemonList.size) { index ->
+            PokemonCard(
+                pokemonItem = uiState.pokemonList[index],
+                onEvent = onEvent
+            )
+        }
+    }
+
+    val shouldLoadMore by remember(uiState.pokemonList.size) {
+        derivedStateOf {
+            val lastVisibleIndex = gridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+            lastVisibleIndex >= uiState.pokemonList.size - 6
+        }
+    }
+
+    LaunchedEffect(shouldLoadMore) {
+        if (shouldLoadMore && !uiState.endReached) {
+            onEvent(PokemonListEvent.LoadMore)
+        }
+    }
+}
+
+@Preview
+@Composable
+fun PokemonListGridPreview() {
+    PokemonPreviewContainer {
+        PokemonListGrid(
+            uiState = PokemonListUiState(
+                pokemonList = List(8) {
+                    PokemonListItem(133, "Eevee", "")
+                }
+            ),
+            onEvent = {}
+        )
+    }
+}
