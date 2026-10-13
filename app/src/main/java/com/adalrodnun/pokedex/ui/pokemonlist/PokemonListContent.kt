@@ -39,10 +39,6 @@ fun PokemonListContent(
                     contentDescription = "Pokemon logo"
                 )
 
-                TextField(
-
-                )
-
                 PokemonListGrid(
                     uiState = uiState,
                     onEvent = onEvent
