@@ -1,15 +1,16 @@
-package com.adalrodnun.pokedex.domain.repository
+package com.adalrodnun.pokedex.data.repository
 
 import com.adalrodnun.pokedex.data.mapper.toDomain
 import com.adalrodnun.pokedex.data.remote.api.PokeApi
 import com.adalrodnun.pokedex.data.remote.dto.PokemonDto
 import com.adalrodnun.pokedex.domain.model.PokemonListResult
+import com.adalrodnun.pokedex.domain.repository.PokemonRepository
 import com.adalrodnun.pokedex.util.Resource
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class PokemonRepositoryImpl @Inject constructor(
+internal class PokemonRepositoryImpl @Inject constructor(
     private val api: PokeApi
 ): PokemonRepository {
 
