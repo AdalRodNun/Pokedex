@@ -2,7 +2,7 @@ package com.adalrodnun.pokedex.data.repository
 
 import com.adalrodnun.pokedex.data.mapper.toDomain
 import com.adalrodnun.pokedex.data.remote.api.PokeApi
-import com.adalrodnun.pokedex.data.remote.dto.PokemonDto
+import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonListResult
 import com.adalrodnun.pokedex.domain.repository.PokemonRepository
 import com.adalrodnun.pokedex.util.Resource
@@ -23,12 +23,12 @@ internal class PokemonRepositoryImpl @Inject constructor(
         return Resource.Success(response.toDomain())
     }
 
-    override suspend fun getPokemonInfo(pokemonName: String): Resource<PokemonDto> {
+    override suspend fun getPokemonInfo(pokemonName: String): Resource<PokemonDetail> {
         val response = try {
             api.getPokemonInfo(pokemonName)
         } catch (e: Exception) {
             return Resource.Error("An unknown error occurred. ${e.toString()}")
         }
-        return Resource.Success(response)
+        return Resource.Success(response.toDomain())
     }
 }
