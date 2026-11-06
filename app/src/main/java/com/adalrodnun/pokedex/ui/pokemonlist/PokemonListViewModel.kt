@@ -65,7 +65,6 @@ class PokemonListViewModel @Inject constructor(
                 is Resource.Error -> {
                     _uiState.update {it.copy(isLoading = false, error = result.message)}
                 }
-                is Resource.Loading -> {}
             }
         }
     }
