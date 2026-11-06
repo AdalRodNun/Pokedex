@@ -6,3 +6,6 @@
 
 # Binary files: never modify
 *.jar           binary
+
+# Generated files: collapse in GitHub diffs and exclude from language stats
+/app/src/main/graphql/schema.graphqls    linguist-generated=true
