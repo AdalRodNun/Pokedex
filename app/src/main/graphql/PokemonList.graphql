@@ -1,0 +1,21 @@
+query PokemonList($limit: Int!, $offset: Int!) {
+    pokemon_aggregate(where: {is_default: {_eq: true}}) {
+        aggregate {
+            count
+        }
+    }
+    pokemon(
+        limit: $limit
+        offset: $offset
+        order_by: {id: asc}
+        where: {is_default: {_eq: true}}
+    ) {
+        id
+        name
+        pokemontypes(order_by: {slot: asc}) {
+            type {
+                name
+            }
+        }
+    }
+}

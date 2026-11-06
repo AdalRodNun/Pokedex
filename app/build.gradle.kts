@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.apollo)
 }
 
 android {
@@ -38,6 +39,16 @@ android {
     }
 }
 
+apollo {
+    service("pokeapi") {
+        packageName.set("com.adalrodnun.pokedex.data.remote.graphql")
+        introspection {
+            endpointUrl.set("https://graphql.pokeapi.co/v1beta2")
+            schemaFile.set(file("src/main/graphql/schema.graphqls"))
+        }
+    }
+}
+
 dependencies {
     @Suppress("AvoidDuplicateDependencies")
     implementation(platform(libs.androidx.compose.bom))
@@ -50,6 +61,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    implementation(libs.apollo.runtime)
 
     //Navigation
     implementation(libs.androidx.navigation.compose)
