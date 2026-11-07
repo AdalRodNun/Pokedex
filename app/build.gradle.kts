@@ -69,6 +69,7 @@ dependencies {
     implementation(libs.apollo.runtime)
     implementation(libs.okhttp.core)
     implementation(libs.okhttp.logging)
+    implementation(libs.timber)
 
     //Navigation
     implementation(libs.androidx.navigation.compose)

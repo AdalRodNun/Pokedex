@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adalrodnun.pokedex.domain.repository.PokemonRepository
 import com.adalrodnun.pokedex.util.Constants.PAGE_SIZE
-import com.adalrodnun.pokedex.domain.model.Resource
+import com.adalrodnun.pokedex.domain.model.DomainResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -48,7 +48,7 @@ class PokemonListViewModel @Inject constructor(
 
         viewModelScope.launch {
             when(val result = repository.getPokemonList(PAGE_SIZE, currentPage * PAGE_SIZE)) {
-                is Resource.Success -> {
+                is DomainResult.Success -> {
                     currentPage++
                     val newList = _uiState.value.pokemonList + result.data.pokemonList
                     val endReached = currentPage * PAGE_SIZE >= result.data.totalCount
@@ -62,7 +62,7 @@ class PokemonListViewModel @Inject constructor(
                         )
                     }
                 }
-                is Resource.Error -> {
+                is DomainResult.Error -> {
                     _uiState.update {it.copy(isLoading = false, error = result.error)}
                 }
             }
