@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adalrodnun.pokedex.domain.repository.PokemonRepository
 import com.adalrodnun.pokedex.util.Constants.PAGE_SIZE
-import com.adalrodnun.pokedex.util.Resource
+import com.adalrodnun.pokedex.domain.model.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -63,7 +63,7 @@ class PokemonListViewModel @Inject constructor(
                     }
                 }
                 is Resource.Error -> {
-                    _uiState.update {it.copy(isLoading = false, error = result.message)}
+                    _uiState.update {it.copy(isLoading = false, error = result.error)}
                 }
             }
         }
