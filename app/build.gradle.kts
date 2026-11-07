@@ -7,6 +7,8 @@ plugins {
     alias(libs.plugins.apollo)
 }
 
+val graphqlUrl = "https://graphql.pokeapi.co/v1beta2"
+
 android {
     namespace = "com.adalrodnun.pokedex"
     compileSdk {
@@ -19,6 +21,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+
+        buildConfigField("String", "GRAPHQL_URL", "\"$graphqlUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -36,6 +40,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -43,7 +48,7 @@ apollo {
     service("pokeapi") {
         packageName.set("com.adalrodnun.pokedex.data.remote.graphql")
         introspection {
-            endpointUrl.set("https://graphql.pokeapi.co/v1beta2")
+            endpointUrl.set(graphqlUrl)
             schemaFile.set(file("src/main/graphql/schema.graphqls"))
         }
     }
@@ -71,10 +76,6 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
-
-    // Retrofit
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.converter.gson)
 
     testImplementation(libs.junit)
     @Suppress("AvoidDuplicateDependencies")
