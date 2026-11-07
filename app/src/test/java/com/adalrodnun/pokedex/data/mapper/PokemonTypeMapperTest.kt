@@ -9,27 +9,53 @@ import org.junit.Test
 class PokemonTypeMapperTest {
 
     @Test
-    fun `maps api type names ignoring case`() {
-        assertEquals(PokemonType.FIRE, "fire".toPokemonType())
-        assertEquals(PokemonType.FIRE, "FIRE".toPokemonType())
+    fun `GIVEN an api type name in any case, WHEN mapped, THEN returns the matching type`() {
+        // Given
+        val lowercase = "fire"
+        val uppercase = "FIRE"
+
+        // When
+        val fromLowercase = lowercase.toPokemonType()
+        val fromUppercase = uppercase.toPokemonType()
+
+        // Then
+        assertEquals(PokemonType.FIRE, fromLowercase)
+        assertEquals(PokemonType.FIRE, fromUppercase)
     }
 
     @Test
-    fun `unknown type names map to null`() {
-        assertNull("stellar".toPokemonType())
-        assertNull("shadow".toPokemonType())
+    fun `GIVEN an unknown type name, WHEN mapped, THEN returns null`() {
+        // Given
+        val unknownNames = listOf("stellar", "shadow")
+
+        // When
+        val result = unknownNames.map { it.toPokemonType() }
+
+        // Then
+        result.forEach { assertNull(it) }
     }
 
     @Test
-    fun `maps hyphenated stat names`() {
-        assertEquals(StatType.HP, "hp".toStatType())
-        assertEquals(StatType.SPECIAL_ATTACK, "special-attack".toStatType())
-        assertEquals(StatType.SPECIAL_DEFENSE, "special-defense".toStatType())
+    fun `GIVEN a hyphenated stat name, WHEN mapped, THEN returns the matching stat`() {
+        // Given
+        val names = listOf("hp", "special-attack", "special-defense")
+
+        // When
+        val result = names.map { it.toStatType() }
+
+        // Then
+        assertEquals(listOf(StatType.HP, StatType.SPECIAL_ATTACK, StatType.SPECIAL_DEFENSE), result)
     }
 
     @Test
-    fun `unknown stat names map to null`() {
-        assertNull("accuracy".toStatType())
-        assertNull("evasion".toStatType())
+    fun `GIVEN an unknown stat name, WHEN mapped, THEN returns null`() {
+        // Given
+        val unknownNames = listOf("accuracy", "evasion")
+
+        // When
+        val result = unknownNames.map { it.toStatType() }
+
+        // Then
+        result.forEach { assertNull(it) }
     }
 }
