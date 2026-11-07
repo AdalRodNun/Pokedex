@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.SubcomposeAsyncImage
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
+import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
 
 @Composable
@@ -96,7 +97,8 @@ fun PokemonCardPreview() {
             pokemonItem = PokemonListItem(
                 id = 133,
                 name = "Eevee",
-                imageUrl = ""
+                imageUrl = "",
+                types = listOf(PokemonType.NORMAL)
             ),
             onEvent = {}
         )

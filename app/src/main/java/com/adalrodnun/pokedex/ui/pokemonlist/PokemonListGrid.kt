@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
+import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
 
 @Composable
@@ -56,7 +57,7 @@ fun PokemonListGridPreview() {
         PokemonListGrid(
             uiState = PokemonListUiState(
                 pokemonList = List(8) {
-                    PokemonListItem(133, "Eevee", "")
+                    PokemonListItem(133, "Eevee", "", listOf(PokemonType.NORMAL))
                 }
             ),
             onEvent = {}
