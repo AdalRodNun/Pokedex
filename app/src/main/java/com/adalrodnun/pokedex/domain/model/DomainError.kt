@@ -8,7 +8,7 @@ sealed interface DomainError {
     /** No connection, timeout or the device is offline. */
     data object Network : DomainError
 
-    /** The requested item does not exist (e.g. a Pokemon name with no match). */
+    /** The requested item does not exist (e.g. a Pokémon name with no match). */
     data object NotFound : DomainError
 
     /** The server answered with an error (HTTP non-2xx or GraphQL errors). */
