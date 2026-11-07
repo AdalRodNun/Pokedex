@@ -67,6 +67,8 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.apollo.runtime)
+    implementation(libs.okhttp.core)
+    implementation(libs.okhttp.logging)
 
     //Navigation
     implementation(libs.androidx.navigation.compose)
