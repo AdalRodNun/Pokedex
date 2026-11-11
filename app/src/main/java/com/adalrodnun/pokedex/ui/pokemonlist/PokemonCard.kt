@@ -28,17 +28,15 @@ import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
 
 @Composable
 fun PokemonCard(
-    modifier: Modifier = Modifier,
     pokemonItem: PokemonListItem,
-    onEvent: (PokemonListEvent) -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.background),
         elevation = CardDefaults.cardElevation(8.dp),
-        onClick = {
-            onEvent(PokemonListEvent.PokemonClicked(pokemonItem.name))
-        }
+        onClick = onClick
     ) {
         Column(
             modifier = Modifier.padding(8.dp)
@@ -100,7 +98,7 @@ fun PokemonCardPreview() {
                 imageUrl = "",
                 types = listOf(PokemonType.NORMAL)
             ),
-            onEvent = {}
+            onClick = {}
         )
     }
 }

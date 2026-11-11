@@ -3,12 +3,14 @@ package com.adalrodnun.pokedex.ui.pokemonlist
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
@@ -18,20 +20,22 @@ import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
 @Composable
 fun PokemonListGrid(
     uiState: PokemonListUiState,
-    onEvent: (PokemonListEvent) -> Unit
+    onEvent: (PokemonListEvent) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val gridState = rememberLazyGridState()
 
     LazyVerticalGrid(
+        modifier = modifier,
         state = gridState,
         columns = GridCells.Adaptive(120.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        items(uiState.pokemonList.size) { index ->
+        items(uiState.pokemonList, key = {it.id}) { pokemon ->
             PokemonCard(
-                pokemonItem = uiState.pokemonList[index],
-                onEvent = onEvent
+                pokemonItem = pokemon,
+                onClick = { onEvent(PokemonListEvent.PokemonClicked(pokemon.name)) }
             )
         }
     }
@@ -60,7 +64,8 @@ fun PokemonListGridPreview() {
                     PokemonListItem(133, "Eevee", "", listOf(PokemonType.NORMAL))
                 }
             ),
-            onEvent = {}
+            onEvent = {},
+            modifier = Modifier
         )
     }
 }
