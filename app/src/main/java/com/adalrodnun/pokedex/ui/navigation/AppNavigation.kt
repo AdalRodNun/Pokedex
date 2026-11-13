@@ -5,7 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import com.adalrodnun.pokedex.DetailsScreen
+import com.adalrodnun.pokedex.ui.pokemondetail.PokemonDetailScreen
 import com.adalrodnun.pokedex.ui.pokemonlist.PokemonListScreen
 
 @Composable
@@ -15,11 +15,17 @@ fun AppNavigation(navController: NavHostController) {
         startDestination = RoutingNames.PokemonListRoute
     ) {
         composable<RoutingNames.PokemonListRoute> {
-            PokemonListScreen(navController)
+            PokemonListScreen(
+                onPokemonClick = { pokemonName ->
+                    navController.navigate(
+                        RoutingNames.PokemonDetailRoute(pokemonName)
+                    )
+                }
+            )
         }
         composable<RoutingNames.PokemonDetailRoute>{
             val args = it.toRoute<RoutingNames.PokemonDetailRoute>()
-            DetailsScreen(args.pokemonName)
+            PokemonDetailScreen(args.pokemonName)
         }
     }
 }
