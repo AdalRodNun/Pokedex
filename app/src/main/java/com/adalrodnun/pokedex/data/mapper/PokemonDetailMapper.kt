@@ -10,13 +10,8 @@ import com.adalrodnun.pokedex.util.Constants.POKEMON_IMAGE_BASE_URL
 import com.apollographql.apollo.api.ApolloResponse
 import timber.log.Timber
 
-/** PokeAPI measures height in decimeters and weight in hectograms. */
 private const val DECI_PER_UNIT = 10.0
 
-/**
- * Returns null when height or weight is missing: showing 0 m / 0 kg would be a
- * misleading value, so it's reported as incomplete data instead.
- */
 internal fun ApolloResponse<PokemonDetailQuery.Data>.toPokemonDetailResult(): DomainResult<PokemonDetail> {
     return when (val result = toDomainResult { it.pokemon }) {
         is DomainResult.Error -> result
