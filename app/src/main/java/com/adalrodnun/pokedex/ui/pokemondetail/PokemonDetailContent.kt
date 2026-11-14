@@ -14,12 +14,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.adalrodnun.pokedex.R
 import com.adalrodnun.pokedex.domain.model.DomainError
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.ui.common.ErrorState
+import com.adalrodnun.pokedex.ui.preview.PokedexPreviewTheme
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -63,7 +64,7 @@ fun PokemonDetailContent(
     }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun PokemonDetailContentSuccessPreview() {
     PokemonPreviewContainer {
@@ -87,22 +88,26 @@ private fun PokemonDetailContentSuccessPreview() {
     }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun PokemonDetailContentLoadingPreview() {
-    PokemonDetailContent(
-        uiState = PokemonDetailUiState(isLoading = true),
-        onEvent = {},
-        onBack = {},
-    )
+    PokedexPreviewTheme {
+        PokemonDetailContent(
+            uiState = PokemonDetailUiState(isLoading = true),
+            onEvent = {},
+            onBack = {},
+        )
+    }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun PokemonDetailContentErrorPreview() {
-    PokemonDetailContent(
-        uiState = PokemonDetailUiState(isLoading = false, error = DomainError.Network),
-        onEvent = {},
-        onBack = {},
-    )
+    PokedexPreviewTheme {
+        PokemonDetailContent(
+            uiState = PokemonDetailUiState(isLoading = false, error = DomainError.Network),
+            onEvent = {},
+            onBack = {},
+        )
+    }
 }

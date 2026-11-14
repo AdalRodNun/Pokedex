@@ -25,6 +25,6 @@ fun PokemonPreviewContainer(content: @Composable () -> Unit) {
     }
 
     CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
-        content()
+        PokedexPreviewTheme(content = content)
     }
 }
