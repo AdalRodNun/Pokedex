@@ -10,7 +10,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -31,7 +33,9 @@ fun PokemonTypeBadge(
         Text(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
             text = stringResource(type.toLabelRes()),
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.labelLarge.copy(
+                shadow = Shadow(color = Color.Black, offset = Offset(0f, 0f), blurRadius = 4f),
+            ),
             fontWeight = FontWeight.Bold,
             color = Color.White,
         )
