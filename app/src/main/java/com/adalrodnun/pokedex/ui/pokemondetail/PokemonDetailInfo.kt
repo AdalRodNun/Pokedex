@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -55,14 +56,17 @@ internal fun PokemonDetailInfo(
                 .clip(RoundedCornerShape(24.dp))
                 .background(mainTypeColor.copy(alpha = 0.3f)),
             model = pokemon.imageUrl,
-            contentDescription = displayName,
+            contentDescription = null,
             contentScale = ContentScale.Fit,
             loading = {
                 Box(contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             },
         )
 
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            modifier = modifier.semantics(mergeDescendants = true) {},
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
             Text(
                 text = stringResource(R.string.pokemon_number, pokemon.id),
                 style = MaterialTheme.typography.titleMedium,
