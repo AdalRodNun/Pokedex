@@ -7,5 +7,5 @@ sealed class RoutingNames {
     object PokemonListRoute : RoutingNames()
 
     @Serializable
-    data class PokemonDetailRoute(val pokemonName: String?) : RoutingNames()
+    data class PokemonDetailRoute(val pokemonName: String) : RoutingNames()
 }
