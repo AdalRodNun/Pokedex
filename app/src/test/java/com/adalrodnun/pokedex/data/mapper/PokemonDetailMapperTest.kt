@@ -1,0 +1,164 @@
+package com.adalrodnun.pokedex.data.mapper
+
+import com.adalrodnun.pokedex.data.remote.graphql.PokemonDetailQuery
+import com.adalrodnun.pokedex.domain.model.PokemonAbility
+import com.adalrodnun.pokedex.domain.model.PokemonDetail
+import com.adalrodnun.pokedex.domain.model.PokemonStat
+import com.adalrodnun.pokedex.domain.model.PokemonType
+import com.adalrodnun.pokedex.domain.model.StatType
+import com.adalrodnun.pokedex.util.Constants.POKEMON_IMAGE_BASE_URL
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class PokemonDetailMapperTest {
+
+    @Test
+    fun `GIVEN a complete pokemon, WHEN mapped, THEN maps all fields and converts units`() {
+        // Given: PokeAPI sends height in decimeters and weight in hectograms
+        val pokemon = PokemonDetailQuery.Pokemon(
+            id = 133,
+            name = "eevee",
+            height = 3,
+            weight = 65,
+            pokemontypes = types("normal"),
+            pokemonabilities = listOf(
+                ability(name = "run-away", isHidden = false),
+                ability(name = "anticipation", isHidden = true),
+            ),
+            pokemonstats = listOf(stat(name = "hp", base = 55), stat(name = "speed", base = 55)),
+        )
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        assertEquals(
+            PokemonDetail(
+                id = 133,
+                name = "eevee",
+                imageUrl = "${POKEMON_IMAGE_BASE_URL}133.png",
+                types = listOf(PokemonType.NORMAL),
+                heightInMeters = 0.3,
+                weightInKilograms = 6.5,
+                abilities = listOf(
+                    PokemonAbility(name = "run-away", isHidden = false),
+                    PokemonAbility(name = "anticipation", isHidden = true),
+                ),
+                stats = listOf(
+                    PokemonStat(type = StatType.HP, baseValue = 55),
+                    PokemonStat(type = StatType.SPEED, baseValue = 55),
+                ),
+            ),
+            detail,
+        )
+    }
+
+    @Test
+    fun `GIVEN a missing height, WHEN mapped, THEN returns null instead of a zero height`() {
+        // Given
+        val pokemon = pokemon(height = null)
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        assertNull(detail)
+    }
+
+    @Test
+    fun `GIVEN a missing weight, WHEN mapped, THEN returns null instead of a zero weight`() {
+        // Given
+        val pokemon = pokemon(weight = null)
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        assertNull(detail)
+    }
+
+    @Test
+    fun `GIVEN types ordered by slot, WHEN mapped, THEN keeps that order and ignores unknown or null types`() {
+        // Given: the query orders pokemontypes by slot; the mapper must not reorder them
+        val pokemon = pokemon(
+            pokemontypes = types("fire", "stellar") +
+                PokemonDetailQuery.Pokemontype(type = null) +
+                types("flying"),
+        )
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        requireNotNull(detail)
+        assertEquals(listOf(PokemonType.FIRE, PokemonType.FLYING), detail.types)
+    }
+
+    @Test
+    fun `GIVEN an ability without name, WHEN mapped, THEN it is ignored`() {
+        // Given
+        val pokemon = pokemon(
+            pokemonabilities = listOf(
+                PokemonDetailQuery.Pokemonability(is_hidden = false, ability = null),
+                ability(name = "blaze", isHidden = false),
+            ),
+        )
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        requireNotNull(detail)
+        assertEquals(listOf(PokemonAbility(name = "blaze", isHidden = false)), detail.abilities)
+    }
+
+    @Test
+    fun `GIVEN unknown or null stats, WHEN mapped, THEN they are ignored`() {
+        // Given
+        val pokemon = pokemon(
+            pokemonstats = listOf(
+                stat(name = "accuracy", base = 100),
+                PokemonDetailQuery.Pokemonstat(base_stat = 10, stat = null),
+                stat(name = "special-attack", base = 65),
+            ),
+        )
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        requireNotNull(detail)
+        assertEquals(listOf(PokemonStat(type = StatType.SPECIAL_ATTACK, baseValue = 65)), detail.stats)
+    }
+
+    private fun pokemon(
+        height: Int? = 7,
+        weight: Int? = 69,
+        pokemontypes: List<PokemonDetailQuery.Pokemontype> = types("grass"),
+        pokemonabilities: List<PokemonDetailQuery.Pokemonability> = emptyList(),
+        pokemonstats: List<PokemonDetailQuery.Pokemonstat> = emptyList(),
+    ) = PokemonDetailQuery.Pokemon(
+        id = 1,
+        name = "bulbasaur",
+        height = height,
+        weight = weight,
+        pokemontypes = pokemontypes,
+        pokemonabilities = pokemonabilities,
+        pokemonstats = pokemonstats,
+    )
+
+    private fun types(vararg names: String) = names.map {
+        PokemonDetailQuery.Pokemontype(type = PokemonDetailQuery.Type(name = it))
+    }
+
+    private fun ability(name: String, isHidden: Boolean) = PokemonDetailQuery.Pokemonability(
+        is_hidden = isHidden,
+        ability = PokemonDetailQuery.Ability(name = name),
+    )
+
+    private fun stat(name: String, base: Int) = PokemonDetailQuery.Pokemonstat(
+        base_stat = base,
+        stat = PokemonDetailQuery.Stat(name = name),
+    )
+}
