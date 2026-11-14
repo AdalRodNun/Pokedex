@@ -1,15 +1,21 @@
 package com.adalrodnun.pokedex.data.mapper
 
 import com.adalrodnun.pokedex.data.remote.graphql.PokemonDetailQuery
+import com.adalrodnun.pokedex.domain.model.DomainError
+import com.adalrodnun.pokedex.domain.model.DomainResult
 import com.adalrodnun.pokedex.domain.model.PokemonAbility
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonStat
 import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.domain.model.StatType
 import com.adalrodnun.pokedex.util.Constants.POKEMON_IMAGE_BASE_URL
+import com.apollographql.apollo.api.ApolloResponse
+import com.apollographql.apollo.api.Error
+import com.apollographql.apollo.exception.ApolloNetworkException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import java.util.UUID
 
 class PokemonDetailMapperTest {
 
@@ -131,6 +137,75 @@ class PokemonDetailMapperTest {
         requireNotNull(detail)
         assertEquals(listOf(PokemonStat(type = StatType.SPECIAL_ATTACK, baseValue = 65)), detail.stats)
     }
+
+    @Test
+    fun `GIVEN a response with one pokemon, WHEN converted, THEN returns Success with the mapped detail`() {
+        // Given
+        val pokemon = pokemon()
+        val response = response().data(PokemonDetailQuery.Data(pokemon = listOf(pokemon))).build()
+
+        // When
+        val result = response.toPokemonDetailResult()
+
+        // Then
+        assertEquals(DomainResult.Success(requireNotNull(pokemon.toDomain())), result)
+    }
+
+    @Test
+    fun `GIVEN a valid response with no pokemon, WHEN converted, THEN returns NotFound`() {
+        // Given: the name doesn't exist
+        val response = response().data(PokemonDetailQuery.Data(pokemon = emptyList())).build()
+
+        // When
+        val result = response.toPokemonDetailResult()
+
+        // Then
+        assertEquals(DomainResult.Error(DomainError.NotFound), result)
+    }
+
+    @Test
+    fun `GIVEN a pokemon with incomplete data, WHEN converted, THEN returns Unknown`() {
+        // Given
+        val response = response().data(PokemonDetailQuery.Data(pokemon = listOf(pokemon(height = null)))).build()
+
+        // When
+        val result = response.toPokemonDetailResult()
+
+        // Then
+        assertEquals(DomainResult.Error(DomainError.Unknown), result)
+    }
+
+    @Test
+    fun `GIVEN GraphQL errors and no pokemon, WHEN converted, THEN returns Server instead of NotFound`() {
+        // Given: an empty list next to errors means the query failed, not that the name doesn't exist
+        val response = response()
+            .data(PokemonDetailQuery.Data(pokemon = emptyList()))
+            .errors(listOf(Error.Builder(message = "field 'foo' not found").build()))
+            .build()
+
+        // When
+        val result = response.toPokemonDetailResult()
+
+        // Then
+        assertEquals(DomainResult.Error(DomainError.Server), result)
+    }
+
+    @Test
+    fun `GIVEN a network failure, WHEN converted, THEN returns Network`() {
+        // Given
+        val response = response().exception(ApolloNetworkException("Failed to connect")).build()
+
+        // When
+        val result = response.toPokemonDetailResult()
+
+        // Then
+        assertEquals(DomainResult.Error(DomainError.Network), result)
+    }
+
+    private fun response() = ApolloResponse.Builder(
+        operation = PokemonDetailQuery(name = "bulbasaur"),
+        requestUuid = UUID.randomUUID(),
+    )
 
     private fun pokemon(
         height: Int? = 7,

@@ -2,9 +2,9 @@ package com.adalrodnun.pokedex.data.repository
 
 import com.adalrodnun.pokedex.data.mapper.toDomain
 import com.adalrodnun.pokedex.data.mapper.toDomainResult
+import com.adalrodnun.pokedex.data.mapper.toPokemonDetailResult
 import com.adalrodnun.pokedex.data.remote.graphql.PokemonDetailQuery
 import com.adalrodnun.pokedex.data.remote.graphql.PokemonListQuery
-import com.adalrodnun.pokedex.domain.model.DomainError
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonListResult
 import com.adalrodnun.pokedex.domain.model.DomainResult
@@ -23,11 +23,6 @@ internal class PokemonRepositoryImpl @Inject constructor(
     }
 
     override suspend fun getPokemonInfo(pokemonName: String): DomainResult<PokemonDetail> {
-        val response = apolloClient.query(PokemonDetailQuery(pokemonName)).execute()
-        // A valid response with no match means the name doesn't exist, not a server failure.
-        if (response.exception == null && !response.hasErrors() && response.data?.pokemon?.isEmpty() == true) {
-            return DomainResult.Error(DomainError.NotFound)
-        }
-        return response.toDomainResult { it.pokemon.firstOrNull()?.toDomain() }
+        return apolloClient.query(PokemonDetailQuery(pokemonName)).execute().toPokemonDetailResult()
     }
 }
