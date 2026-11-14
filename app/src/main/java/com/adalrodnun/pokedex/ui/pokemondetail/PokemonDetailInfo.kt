@@ -2,7 +2,6 @@ package com.adalrodnun.pokedex.ui.pokemondetail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -12,23 +11,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import coil3.compose.SubcomposeAsyncImage
 import com.adalrodnun.pokedex.R
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonType
+import com.adalrodnun.pokedex.ui.common.PokemonImage
 import com.adalrodnun.pokedex.ui.common.PokemonTypeBadge
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
 import com.adalrodnun.pokedex.ui.theme.toColor
@@ -49,22 +46,18 @@ internal fun PokemonDetailInfo(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        SubcomposeAsyncImage(
+        PokemonImage(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(24.dp))
                 .background(mainTypeColor.copy(alpha = 0.3f)),
-            model = pokemon.imageUrl,
+            imageUrl = pokemon.imageUrl,
             contentDescription = null,
-            contentScale = ContentScale.Fit,
-            loading = {
-                Box(contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            },
         )
 
         Column(
-            modifier = modifier.semantics(mergeDescendants = true) {},
+            modifier = Modifier.semantics(mergeDescendants = true) {},
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -100,7 +93,10 @@ internal fun PokemonDetailInfo(
 
 @Composable
 private fun PokemonMeasure(value: String, label: String, modifier: Modifier = Modifier) {
-    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+        modifier = modifier.semantics(mergeDescendants = true) {},
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
         Text(
             text = value,
             style = MaterialTheme.typography.titleLarge,
