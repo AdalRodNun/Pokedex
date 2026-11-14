@@ -53,8 +53,8 @@ fun PokemonListContentPreview() {
     PokemonPreviewContainer {
         PokemonListContent(
             uiState = PokemonListUiState(
-                pokemonList = List(8) {
-                    PokemonListItem(133, "Eevee", "", listOf(PokemonType.NORMAL))
+                pokemonList = List(8) { index ->
+                    PokemonListItem(index + 1, "Eevee", "", listOf(PokemonType.NORMAL))
                 }
             ),
             onEvent = {}

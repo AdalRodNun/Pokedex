@@ -1,3 +1,40 @@
 <resources>
     <string name="app_name">Pokedex</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="retry">Retry</string>
+
+    <!-- Errors -->
+    <string name="error_network">No internet connection. Check your connection and try again.</string>
+    <string name="error_not_found">We couldn\'t find this Pokémon.</string>
+    <string name="error_server">The server is having trouble. Please try again later.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+
+    <!-- Pokémon detail -->
+    <string name="pokemon_number">#%1$d</string>
+    <string name="detail_height">Height</string>
+    <string name="detail_weight">Weight</string>
+    <string name="detail_height_value">%1$.1f m</string>
+    <string name="detail_weight_value">%1$.1f kg</string>
+
+    <!-- Pokémon types -->
+    <string name="type_normal">Normal</string>
+    <string name="type_fire">Fire</string>
+    <string name="type_water">Water</string>
+    <string name="type_electric">Electric</string>
+    <string name="type_grass">Grass</string>
+    <string name="type_ice">Ice</string>
+    <string name="type_fighting">Fighting</string>
+    <string name="type_poison">Poison</string>
+    <string name="type_ground">Ground</string>
+    <string name="type_flying">Flying</string>
+    <string name="type_psychic">Psychic</string>
+    <string name="type_bug">Bug</string>
+    <string name="type_rock">Rock</string>
+    <string name="type_ghost">Ghost</string>
+    <string name="type_dragon">Dragon</string>
+    <string name="type_dark">Dark</string>
+    <string name="type_steel">Steel</string>
+    <string name="type_fairy">Fairy</string>
 </resources>

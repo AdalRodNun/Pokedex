@@ -28,7 +28,7 @@ fun PokemonListGrid(
     LazyVerticalGrid(
         modifier = modifier,
         state = gridState,
-        columns = GridCells.Adaptive(120.dp),
+        columns = GridCells.Adaptive(100.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -60,8 +60,9 @@ fun PokemonListGridPreview() {
     PokemonPreviewContainer {
         PokemonListGrid(
             uiState = PokemonListUiState(
-                pokemonList = List(8) {
-                    PokemonListItem(133, "Eevee", "", listOf(PokemonType.NORMAL))
+                // Ids must be unique: the grid uses them as item keys.
+                pokemonList = List(8) { index ->
+                    PokemonListItem(index + 1, "Eevee", "", listOf(PokemonType.NORMAL))
                 }
             ),
             onEvent = {},
