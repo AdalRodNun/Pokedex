@@ -134,6 +134,41 @@ class PokemonDetailViewModelTest {
         coVerify(exactly = 1) { repository.getPokemonInfo(any()) }
     }
 
+    @Test
+    fun `GIVEN an error, WHEN Retry is sent, THEN the state goes back to loading and clears the error`() = runTest {
+        // Given
+        coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Error(DomainError.Network)
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        // When: the retry request hasn't finished yet
+        viewModel.onEvent(PokemonDetailEvent.Retry)
+
+        // Then
+        assertEquals(PokemonDetailUiState(isLoading = true, error = null), viewModel.uiState.value)
+    }
+
+    @Test
+    fun `GIVEN a failed retry, WHEN loaded, THEN shows the new error`() = runTest {
+        // Given: first call fails with Network, the retry fails with Server
+        coEvery { repository.getPokemonInfo(any()) } returnsMany listOf(
+            DomainResult.Error(DomainError.Network),
+            DomainResult.Error(DomainError.Server),
+        )
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        // When
+        viewModel.onEvent(PokemonDetailEvent.Retry)
+        advanceUntilIdle()
+
+        // Then
+        assertEquals(
+            PokemonDetailUiState(pokemon = null, isLoading = false, error = DomainError.Server),
+            viewModel.uiState.value,
+        )
+    }
+
     private fun viewModel(pokemonName: String = "eevee"): PokemonDetailViewModel {
         val savedStateHandle = mockk<SavedStateHandle> {
             every { toRoute<PokemonDetailRoute>() } returns PokemonDetailRoute(pokemonName)
