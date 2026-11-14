@@ -29,12 +29,11 @@ fun PokemonListContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = 16.dp),
+                horizontalAlignment = CenterHorizontally
             ) {
                 Image(
-                    modifier = Modifier
-                        .width(250.dp)
-                        .align(CenterHorizontally),
+                    modifier = Modifier.width(250.dp),
                     painter = painterResource(id = R.drawable.pokemon_logo),
                     contentDescription = "Pokemon logo"
                 )
