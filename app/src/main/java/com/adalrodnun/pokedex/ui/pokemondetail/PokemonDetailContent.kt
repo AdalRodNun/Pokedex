@@ -29,9 +29,10 @@ fun PokemonDetailContent(
     uiState: PokemonDetailUiState,
     onEvent: (PokemonDetailEvent) -> Unit,
     onBack: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
                 title = {},
