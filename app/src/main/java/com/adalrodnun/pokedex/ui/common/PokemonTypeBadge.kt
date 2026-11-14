@@ -1,0 +1,42 @@
+package com.adalrodnun.pokedex.ui.common
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.adalrodnun.pokedex.domain.model.PokemonType
+import com.adalrodnun.pokedex.ui.theme.toColor
+
+@Composable
+fun PokemonTypeBadge(
+    type: PokemonType,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier,
+        shape = CircleShape,
+        color = type.toColor()
+    ) {
+        Text(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+            text = stringResource(type.toLabelRes()),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun PokemonTypeBadgePreview() {
+    PokemonTypeBadge(type = PokemonType.FIRE)
+}

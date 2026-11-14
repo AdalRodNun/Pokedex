@@ -1,6 +1,7 @@
 package com.adalrodnun.pokedex.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import com.adalrodnun.pokedex.domain.model.PokemonType
 
 val NormalType = Color(0xFFA8A878)
 val FireType = Color(0xFFF08030)
@@ -20,3 +21,24 @@ val DragonType = Color(0xFF7038F8)
 val DarkType = Color(0xFF705848)
 val SteelType = Color(0xFFB8B8D0)
 val FairyType = Color(0xFFEE99AC)
+
+fun PokemonType.toColor(): Color = when (this) {
+    PokemonType.NORMAL -> NormalType
+    PokemonType.FIRE -> FireType
+    PokemonType.WATER -> WaterType
+    PokemonType.ELECTRIC -> ElectricType
+    PokemonType.GRASS -> GrassType
+    PokemonType.ICE -> IceType
+    PokemonType.FIGHTING -> FightingType
+    PokemonType.POISON -> PoisonType
+    PokemonType.GROUND -> GroundType
+    PokemonType.FLYING -> FlyingType
+    PokemonType.PSYCHIC -> PsychicType
+    PokemonType.BUG -> BugType
+    PokemonType.ROCK -> RockType
+    PokemonType.GHOST -> GhostType
+    PokemonType.DRAGON -> DragonType
+    PokemonType.DARK -> DarkType
+    PokemonType.STEEL -> SteelType
+    PokemonType.FAIRY -> FairyType
+}
