@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -25,16 +26,13 @@ fun AppNavigation(navController: NavHostController) {
     ) {
         composable<RoutingNames.PokemonListRoute> {
             PokemonListScreen(
-                onPokemonClick = { pokemonName ->
-                    navController.navigate(
-                        RoutingNames.PokemonDetailRoute(pokemonName)
-                    )
+                onPokemonClick = dropUnlessResumedWith { pokemonName: String ->
+                    navController.navigate(RoutingNames.PokemonDetailRoute(pokemonName))
                 }
             )
         }
         composable<RoutingNames.PokemonDetailRoute> {
-            // The ViewModel reads the route arguments from its SavedStateHandle.
-            PokemonDetailScreen(onBack = { navController.navigateUp() })
+            PokemonDetailScreen(onBack = dropUnlessResumed { navController.navigateUp() })
         }
     }
 }
