@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.adalrodnun.pokedex.R
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
@@ -47,7 +47,7 @@ fun PokemonListContent(
     )
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 fun PokemonListContentPreview() {
     PokemonPreviewContainer {

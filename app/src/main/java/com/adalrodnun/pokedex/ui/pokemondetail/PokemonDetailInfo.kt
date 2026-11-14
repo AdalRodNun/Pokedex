@@ -14,7 +14,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,7 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import coil3.compose.SubcomposeAsyncImage
 import com.adalrodnun.pokedex.R
@@ -111,23 +110,21 @@ private fun PokemonMeasure(value: String, label: String, modifier: Modifier = Mo
     }
 }
 
-@Preview
+@PreviewLightDark
 @Composable
 private fun PokemonDetailInfoPreview() {
     PokemonPreviewContainer {
-        Surface {
-            PokemonDetailInfo(
-                pokemon = PokemonDetail(
-                    id = 133,
-                    name = "Eevee",
-                    imageUrl = "",
-                    types = listOf(PokemonType.NORMAL, PokemonType.FLYING),
-                    heightInMeters = 0.5,
-                    weightInKilograms = 30.5,
-                    abilities = emptyList(),
-                    stats = emptyList(),
-                ),
-            )
-        }
+        PokemonDetailInfo(
+            pokemon = PokemonDetail(
+                id = 133,
+                name = "Eevee",
+                imageUrl = "",
+                types = listOf(PokemonType.NORMAL, PokemonType.FLYING),
+                heightInMeters = 0.5,
+                weightInKilograms = 30.5,
+                abilities = emptyList(),
+                stats = emptyList(),
+            ),
+        )
     }
 }

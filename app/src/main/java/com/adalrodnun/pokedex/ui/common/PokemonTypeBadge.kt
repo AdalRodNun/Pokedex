@@ -1,5 +1,8 @@
 package com.adalrodnun.pokedex.ui.common
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
@@ -35,8 +38,17 @@ fun PokemonTypeBadge(
     }
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
-private fun PokemonTypeBadgePreview() {
-    PokemonTypeBadge(type = PokemonType.FIRE)
+private fun PokemonTypeBadgeAllTypesPreview() {
+    Column(
+        modifier = Modifier.padding(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        PokemonType.entries.chunked(3).forEach { rowTypes ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                rowTypes.forEach { PokemonTypeBadge(type = it) }
+            }
+        }
+    }
 }
