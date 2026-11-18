@@ -27,13 +27,13 @@ class PokemonListViewModel @Inject constructor(
     val pokemonList: Flow<PagingData<PokemonListItem>> =
         repository.getPokemonList().cachedIn(viewModelScope)
 
-    private val _navigationEvent = Channel<String>()
-    val navigationEvent: Flow<String> = _navigationEvent.receiveAsFlow()
+    private val _navigationEvent = Channel<Int>()
+    val navigationEvent: Flow<Int> = _navigationEvent.receiveAsFlow()
 
     fun onEvent(event: PokemonListEvent) {
         when (event) {
             is PokemonListEvent.PokemonClicked -> viewModelScope.launch {
-                _navigationEvent.send(event.pokemonName)
+                _navigationEvent.send(event.pokemonId)
             }
         }
     }

@@ -9,15 +9,15 @@ import androidx.paging.compose.collectAsLazyPagingItems
 
 @Composable
 fun PokemonListScreen(
-    onPokemonClick: (String) -> Unit,
+    onPokemonClick: (Int) -> Unit,
     viewModel: PokemonListViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val pokemonList = viewModel.pokemonList.collectAsLazyPagingItems()
 
     LaunchedEffect(Unit) {
-        viewModel.navigationEvent.collect { pokemonName ->
-            onPokemonClick(pokemonName)
+        viewModel.navigationEvent.collect { pokemonId ->
+            onPokemonClick(pokemonId)
         }
     }
 

@@ -21,7 +21,7 @@ class PokemonDetailViewModel @Inject constructor(
     private val repository: PokemonRepository,
 ) : ViewModel() {
 
-    private val pokemonName = savedStateHandle.toRoute<PokemonDetailRoute>().pokemonName
+    private val pokemonId = savedStateHandle.toRoute<PokemonDetailRoute>().pokemonId
 
     private val _uiState = MutableStateFlow(PokemonDetailUiState())
     val uiState: StateFlow<PokemonDetailUiState> = _uiState.asStateFlow()
@@ -40,7 +40,7 @@ class PokemonDetailViewModel @Inject constructor(
         _uiState.update { it.copy(isLoading = true, error = null) }
 
         viewModelScope.launch {
-            when (val result = repository.getPokemonInfo(pokemonName)) {
+            when (val result = repository.getPokemonInfo(pokemonId)) {
                 is DomainResult.Success -> _uiState.update {
                     it.copy(pokemon = result.data, isLoading = false)
                 }

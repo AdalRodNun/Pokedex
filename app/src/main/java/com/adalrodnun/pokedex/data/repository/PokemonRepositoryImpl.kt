@@ -31,8 +31,8 @@ internal class PokemonRepositoryImpl @Inject constructor(
         }.flow
     }
 
-    override suspend fun getPokemonInfo(pokemonName: String): DomainResult<PokemonDetail> =
-        apolloClient.query(PokemonDetailQuery(pokemonName)).execute().toPokemonDetailResult()
+    override suspend fun getPokemonInfo(pokemonId: Int): DomainResult<PokemonDetail> =
+        apolloClient.query(PokemonDetailQuery(pokemonId)).execute().toPokemonDetailResult()
 
     private suspend fun fetchPokemonPage(limit: Int, offset: Int): DomainResult<PokemonListResult> =
         apolloClient.query(PokemonListQuery(limit, offset)).execute().toDomainResult { it.toDomain() }

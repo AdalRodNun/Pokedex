@@ -43,16 +43,16 @@ class PokemonDetailViewModelTest {
     }
 
     @Test
-    fun `GIVEN a route with a pokemon name, WHEN the ViewModel is created, THEN requests that pokemon`() = runTest {
+    fun `GIVEN a route with a pokemon id, WHEN the ViewModel is created, THEN requests that pokemon`() = runTest {
         // Given
         coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Success(eevee())
 
         // When
-        viewModel(pokemonName = "eevee")
+        viewModel(pokemonId = 133)
         advanceUntilIdle()
 
         // Then
-        coVerify(exactly = 1) { repository.getPokemonInfo("eevee") }
+        coVerify(exactly = 1) { repository.getPokemonInfo(133) }
     }
 
     @Test
@@ -169,9 +169,9 @@ class PokemonDetailViewModelTest {
         )
     }
 
-    private fun viewModel(pokemonName: String = "eevee"): PokemonDetailViewModel {
+    private fun viewModel(pokemonId: Int = 133): PokemonDetailViewModel {
         val savedStateHandle = mockk<SavedStateHandle> {
-            every { toRoute<PokemonDetailRoute>() } returns PokemonDetailRoute(pokemonName)
+            every { toRoute<PokemonDetailRoute>() } returns PokemonDetailRoute(pokemonId)
         }
         return PokemonDetailViewModel(savedStateHandle = savedStateHandle, repository = repository)
     }
