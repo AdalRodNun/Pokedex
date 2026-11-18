@@ -1,55 +1,86 @@
 package com.adalrodnun.pokedex.ui.pokemonlist
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.paging.LoadState
+import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.itemContentType
+import androidx.paging.compose.itemKey
+import com.adalrodnun.pokedex.domain.model.DomainError
+import com.adalrodnun.pokedex.domain.model.DomainException
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
-import com.adalrodnun.pokedex.domain.model.PokemonType
+import com.adalrodnun.pokedex.ui.common.ErrorState
+import com.adalrodnun.pokedex.ui.common.toDomainErrorOrUnknown
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
+import com.adalrodnun.pokedex.ui.preview.previewPokemonList
+import com.adalrodnun.pokedex.ui.preview.rememberPreviewPagingItems
 
 @Composable
 fun PokemonListGrid(
-    uiState: PokemonListUiState,
+    pokemonList: LazyPagingItems<PokemonListItem>,
     onEvent: (PokemonListEvent) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val gridState = rememberLazyGridState()
-
     LazyVerticalGrid(
         modifier = modifier,
-        state = gridState,
         columns = GridCells.Adaptive(100.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        items(uiState.pokemonList, key = {it.id}) { pokemon ->
+        items(
+            count = pokemonList.itemCount,
+            key = pokemonList.itemKey { it.id },
+            contentType = pokemonList.itemContentType { "pokemon" }
+        ) { index ->
+            val pokemon = pokemonList[index] ?: return@items
             PokemonCard(
                 pokemonItem = pokemon,
                 onClick = { onEvent(PokemonListEvent.PokemonClicked(pokemon.name)) }
             )
         }
-    }
 
-    val shouldLoadMore by remember(uiState.pokemonList.size) {
-        derivedStateOf {
-            val lastVisibleIndex = gridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
-            lastVisibleIndex >= uiState.pokemonList.size - 6
-        }
-    }
+        when (val append = pokemonList.loadState.append) {
+            is LoadState.Loading -> {
+                item(
+                    span = { GridItemSpan(maxLineSpan) },
+                    contentType = "append_loading"
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                }
+            }
 
-    LaunchedEffect(shouldLoadMore) {
-        if (shouldLoadMore && !uiState.endReached) {
-            onEvent(PokemonListEvent.LoadMore)
+            is LoadState.Error -> {
+                item(
+                    span = { GridItemSpan(maxLineSpan) },
+                    contentType = "append_error"
+                ) {
+                    ErrorState(
+                        modifier = Modifier.fillMaxWidth(),
+                        error = append.error.toDomainErrorOrUnknown(),
+                        onRetry = { pokemonList.retry() },
+                    )
+                }
+            }
+
+            is LoadState.NotLoading -> Unit
         }
     }
 }
@@ -59,13 +90,36 @@ fun PokemonListGrid(
 fun PokemonListGridPreview() {
     PokemonPreviewContainer {
         PokemonListGrid(
-            uiState = PokemonListUiState(
-                pokemonList = List(8) { index ->
-                    PokemonListItem(index + 1, "Eevee", "", listOf(PokemonType.NORMAL))
-                }
+            pokemonList = rememberPreviewPagingItems(items = previewPokemonList),
+            onEvent = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+fun PokemonListGridAppendLoadingPreview() {
+    PokemonPreviewContainer {
+        PokemonListGrid(
+            pokemonList = rememberPreviewPagingItems(
+                items = previewPokemonList,
+                append = LoadState.Loading,
             ),
             onEvent = {},
-            modifier = Modifier
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+fun PokemonListGridAppendErrorPreview() {
+    PokemonPreviewContainer {
+        PokemonListGrid(
+            pokemonList = rememberPreviewPagingItems(
+                items = previewPokemonList,
+                append = LoadState.Error(DomainException(DomainError.Network)),
+            ),
+            onEvent = {},
         )
     }
 }

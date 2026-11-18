@@ -88,7 +88,6 @@ class PokemonListMapperTest {
         val result = data.toDomain()
 
         // Then
-        requireNotNull(result)
         assertEquals(1025, result.totalCount)
         assertEquals(listOf("bulbasaur", "charmander"), result.pokemonList.map { it.name })
     }
@@ -102,12 +101,11 @@ class PokemonListMapperTest {
         val result = data.toDomain()
 
         // Then
-        requireNotNull(result)
         assertEquals(emptyList<PokemonListItem>(), result.pokemonList)
     }
 
     @Test
-    fun `GIVEN a missing aggregate, WHEN mapped, THEN returns null instead of a zero count`() {
+    fun `GIVEN a missing aggregate, WHEN mapped, THEN keeps the pokemon with a null total count`() {
         // Given
         val data = PokemonListQuery.Data(
             pokemon_aggregate = PokemonListQuery.Pokemon_aggregate(aggregate = null),
@@ -118,7 +116,8 @@ class PokemonListMapperTest {
         val result = data.toDomain()
 
         // Then
-        assertNull(result)
+        assertEquals(listOf("bulbasaur"), result.pokemonList.map { it.name })
+        assertNull(result.totalCount)
     }
 
     private fun pokemon(id: Int, name: String, vararg types: String) = PokemonListQuery.Pokemon(

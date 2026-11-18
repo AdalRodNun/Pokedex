@@ -9,7 +9,7 @@ activityCompose = "1.13.0"
 kotlin = "2.4.21"
 composeBom = "2026.09.00"
 navigationCompose = "2.10.2"
-serialization = "1.12.0"
+serialization = "1.13.0"
 hiltNavigationCompose = "1.4.0"
 hilt = "2.60.1"
 ksp = "2.3.11"
@@ -17,8 +17,9 @@ coil = "3.6.3"
 apollo = "5.2.0"
 okhttp = "5.5.1"
 timber = "5.0.1"
-coroutines = "1.10.2"
+coroutines = "1.11.0"
 mockk = "1.14.12"
+paging = "3.5.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -48,6 +49,8 @@ okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor",
 timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+paging-compose = { group = "androidx.paging", name = "paging-compose", version.ref = "paging"}
+paging-testing = { group = "androidx.paging", name = "paging-testing", version.ref = "paging"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

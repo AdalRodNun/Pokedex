@@ -16,8 +16,8 @@ import timber.log.Timber
  *    without data, becomes [DomainError.Unknown].
  *
  * @param transformData maps the operation's data to the domain model. Return `null`
- *   when the data is incomplete (e.g. a missing count) to report it as an error
- *   instead of returning a misleading value.
+ *   when the data is incomplete to report it as an error instead of returning a
+ *   misleading value.
  */
 internal inline fun <D : Operation.Data, R> ApolloResponse<D>.toDomainResult(
     transformData: (D) -> R?,
