@@ -34,7 +34,7 @@ fun PokemonListGrid(
 ) {
     LazyVerticalGrid(
         modifier = modifier,
-        columns = GridCells.Adaptive(100.dp),
+        columns = GridCells.Adaptive(110.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {

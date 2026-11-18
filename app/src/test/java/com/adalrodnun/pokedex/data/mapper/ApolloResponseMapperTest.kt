@@ -84,7 +84,7 @@ class ApolloResponseMapperTest {
             aggregate = PokemonListQuery.Aggregate(count = 1025),
         ),
         pokemon = listOf(
-            PokemonListQuery.Pokemon(id = 1, name = "bulbasaur", pokemontypes = emptyList()),
+            PokemonListQuery.Pokemon(id = 1, pokemonspecy = null, pokemontypes = emptyList()),
         ),
     )
 }

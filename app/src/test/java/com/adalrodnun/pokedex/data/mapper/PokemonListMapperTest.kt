@@ -13,7 +13,7 @@ class PokemonListMapperTest {
     @Test
     fun `GIVEN a pokemon with two types, WHEN mapped, THEN maps all fields and builds image url from id`() {
         // Given
-        val pokemon = pokemon(id = 1, name = "bulbasaur", "grass", "poison")
+        val pokemon = pokemon(id = 1, name = "Bulbasaur", "grass", "poison")
 
         // When
         val item = pokemon.toDomain()
@@ -22,7 +22,7 @@ class PokemonListMapperTest {
         assertEquals(
             PokemonListItem(
                 id = 1,
-                name = "bulbasaur",
+                name = "Bulbasaur",
                 imageUrl = "${POKEMON_IMAGE_BASE_URL}1.png",
                 types = listOf(PokemonType.GRASS, PokemonType.POISON),
             ),
@@ -31,9 +31,33 @@ class PokemonListMapperTest {
     }
 
     @Test
+    fun `GIVEN a pokemon without species, WHEN mapped, THEN the name is empty`() {
+        // Given
+        val pokemon = PokemonListQuery.Pokemon(id = 1, pokemonspecy = null, pokemontypes = emptyList())
+
+        // When
+        val item = pokemon.toDomain()
+
+        // Then
+        assertEquals("", item.name)
+    }
+
+    @Test
+    fun `GIVEN a species without an english name, WHEN mapped, THEN the name is empty`() {
+        // Given
+        val pokemon = PokemonListQuery.Pokemon(id = 1, pokemonspecy = species(), pokemontypes = emptyList())
+
+        // When
+        val item = pokemon.toDomain()
+
+        // Then
+        assertEquals("", item.name)
+    }
+
+    @Test
     fun `GIVEN types ordered by slot, WHEN mapped, THEN keeps that order`() {
         // Given: the query orders pokemontypes by slot; the mapper must not reorder them.
-        val pokemon = pokemon(id = 6, name = "charizard", "fire", "flying")
+        val pokemon = pokemon(id = 6, name = "Charizard", "fire", "flying")
 
         // When
         val item = pokemon.toDomain()
@@ -45,7 +69,7 @@ class PokemonListMapperTest {
     @Test
     fun `GIVEN an unknown type, WHEN mapped, THEN it is ignored`() {
         // Given
-        val pokemon = pokemon(id = 1, name = "test", "stellar", "water")
+        val pokemon = pokemon(id = 1, name = "Test", "stellar", "water")
 
         // When
         val item = pokemon.toDomain()
@@ -59,7 +83,7 @@ class PokemonListMapperTest {
         // Given
         val pokemon = PokemonListQuery.Pokemon(
             id = 1,
-            name = "test",
+            pokemonspecy = species("Test"),
             pokemontypes = listOf(
                 PokemonListQuery.Pokemontype(type = null),
                 PokemonListQuery.Pokemontype(type = PokemonListQuery.Type(name = "fire")),
@@ -79,8 +103,8 @@ class PokemonListMapperTest {
         val data = data(
             count = 1025,
             pokemon = listOf(
-                pokemon(id = 1, name = "bulbasaur", "grass", "poison"),
-                pokemon(id = 4, name = "charmander", "fire"),
+                pokemon(id = 1, name = "Bulbasaur", "grass", "poison"),
+                pokemon(id = 4, name = "Charmander", "fire"),
             ),
         )
 
@@ -89,7 +113,7 @@ class PokemonListMapperTest {
 
         // Then
         assertEquals(1025, result.totalCount)
-        assertEquals(listOf("bulbasaur", "charmander"), result.pokemonList.map { it.name })
+        assertEquals(listOf("Bulbasaur", "Charmander"), result.pokemonList.map { it.name })
     }
 
     @Test
@@ -109,21 +133,25 @@ class PokemonListMapperTest {
         // Given
         val data = PokemonListQuery.Data(
             pokemon_aggregate = PokemonListQuery.Pokemon_aggregate(aggregate = null),
-            pokemon = listOf(pokemon(id = 1, name = "bulbasaur", "grass")),
+            pokemon = listOf(pokemon(id = 1, name = "Bulbasaur", "grass")),
         )
 
         // When
         val result = data.toDomain()
 
         // Then
-        assertEquals(listOf("bulbasaur"), result.pokemonList.map { it.name })
+        assertEquals(listOf("Bulbasaur"), result.pokemonList.map { it.name })
         assertNull(result.totalCount)
     }
 
     private fun pokemon(id: Int, name: String, vararg types: String) = PokemonListQuery.Pokemon(
         id = id,
-        name = name,
+        pokemonspecy = species(name),
         pokemontypes = types.map { PokemonListQuery.Pokemontype(type = PokemonListQuery.Type(name = it)) },
+    )
+
+    private fun species(vararg names: String) = PokemonListQuery.Pokemonspecy(
+        pokemonspeciesnames = names.map { PokemonListQuery.Pokemonspeciesname(name = it) },
     )
 
     private fun data(count: Int, pokemon: List<PokemonListQuery.Pokemon>) = PokemonListQuery.Data(

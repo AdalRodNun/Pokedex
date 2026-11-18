@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -50,11 +51,13 @@ fun PokemonCard(
                 modifier = Modifier
                     .padding(top = 4.dp)
                     .fillMaxWidth(),
-                text = pokemonItem.name.replaceFirstChar { it.uppercase() },
+                text = pokemonItem.name,
                 fontSize = 14.sp,
                 lineHeight = 14.sp,
                 textAlign = TextAlign.Center,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
 
             Text(
@@ -76,12 +79,12 @@ fun PokemonCard(
 fun PokemonCardPreview() {
     PokemonPreviewContainer {
         PokemonCard(
-            modifier = Modifier.width(120.dp),
+            modifier = Modifier.width(110.dp),
             pokemonItem = PokemonListItem(
-                id = 133,
-                name = "Eevee",
+                id = 740,
+                name = "Crabominable",
                 imageUrl = "",
-                types = listOf(PokemonType.NORMAL)
+                types = listOf(PokemonType.FIGHTING, PokemonType.ICE)
             ),
             onClick = {}
         )
