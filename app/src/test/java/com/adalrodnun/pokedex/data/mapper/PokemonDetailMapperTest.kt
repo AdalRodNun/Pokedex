@@ -203,7 +203,7 @@ class PokemonDetailMapperTest {
     }
 
     private fun response() = ApolloResponse.Builder(
-        operation = PokemonDetailQuery(name = "bulbasaur"),
+        operation = PokemonDetailQuery(id = 1),
         requestUuid = UUID.randomUUID(),
     )
 

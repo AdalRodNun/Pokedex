@@ -26,8 +26,8 @@ fun AppNavigation(navController: NavHostController) {
     ) {
         composable<RoutingNames.PokemonListRoute> {
             PokemonListScreen(
-                onPokemonClick = dropUnlessResumedWith { pokemonName: String ->
-                    navController.navigate(RoutingNames.PokemonDetailRoute(pokemonName))
+                onPokemonClick = dropUnlessResumedWith { pokemonId: Int ->
+                    navController.navigate(RoutingNames.PokemonDetailRoute(pokemonId))
                 }
             )
         }

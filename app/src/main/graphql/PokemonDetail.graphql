@@ -1,5 +1,5 @@
-query PokemonDetail($name: String!) {
-    pokemon(where: {name: {_eq: $name}}, limit: 1) {
+query PokemonDetail($id: Int!) {
+    pokemon(where: {id: {_eq: $id}}, limit: 1) {
         id
         name
         height

@@ -46,7 +46,7 @@ fun PokemonListGrid(
             val pokemon = pokemonList[index] ?: return@items
             PokemonCard(
                 pokemonItem = pokemon,
-                onClick = { onEvent(PokemonListEvent.PokemonClicked(pokemon.name)) }
+                onClick = { onEvent(PokemonListEvent.PokemonClicked(pokemon.id)) }
             )
         }
 
