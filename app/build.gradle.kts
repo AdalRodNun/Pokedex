@@ -70,6 +70,7 @@ dependencies {
     implementation(libs.okhttp.core)
     implementation(libs.okhttp.logging)
     implementation(libs.timber)
+    implementation(libs.paging.compose)
 
     //Navigation
     implementation(libs.androidx.navigation.compose)
@@ -90,4 +91,5 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    testImplementation(libs.paging.testing)
 }

@@ -17,3 +17,5 @@ sealed interface DomainError {
     /** Anything else, e.g. an unexpected or incomplete response. */
     data object Unknown : DomainError
 }
+
+class DomainException(val error: DomainError) : Exception(error.toString())
