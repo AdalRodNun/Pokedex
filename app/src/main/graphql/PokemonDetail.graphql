@@ -1,7 +1,11 @@
 query PokemonDetail($id: Int!) {
     pokemon(where: {id: {_eq: $id}}, limit: 1) {
         id
-        name
+        pokemonspecy {
+            pokemonspeciesnames(where: {language: {name: {_eq: "en"}}}, limit: 1) {
+                name
+            }
+        }
         height
         weight
         pokemontypes(order_by: {slot: asc}) {

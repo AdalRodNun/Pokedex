@@ -30,7 +30,7 @@ internal fun PokemonDetailQuery.Pokemon.toDomain(): PokemonDetail? {
     val weight = weight ?: return null
     return PokemonDetail(
         id = id,
-        name = name,
+        name = pokemonspecy?.pokemonspeciesnames?.firstOrNull()?.name.orEmpty(),
         imageUrl = "$POKEMON_IMAGE_BASE_URL$id.png",
         types = pokemontypes.mapNotNull { it.type?.name?.toPokemonType() },
         heightInMeters = height / DECI_PER_UNIT,
