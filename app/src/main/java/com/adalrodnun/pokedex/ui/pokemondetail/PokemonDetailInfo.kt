@@ -24,10 +24,10 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.adalrodnun.pokedex.R
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
-import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.ui.common.PokemonImage
 import com.adalrodnun.pokedex.ui.common.PokemonTypeBadge
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
+import com.adalrodnun.pokedex.ui.preview.previewPokemonDetail
 import com.adalrodnun.pokedex.ui.theme.toColor
 
 @Composable
@@ -87,6 +87,12 @@ internal fun PokemonDetailInfo(
                 label = stringResource(R.string.detail_height),
             )
         }
+
+        if (pokemon.abilities.isNotEmpty()) {
+            DetailSection(title = R.string.detail_abilities) {
+                PokemonAbilities(abilities = pokemon.abilities)
+            }
+        }
     }
 }
 
@@ -113,17 +119,6 @@ private fun PokemonMeasure(value: String, label: String, modifier: Modifier = Mo
 @Composable
 private fun PokemonDetailInfoPreview() {
     PokemonPreviewContainer {
-        PokemonDetailInfo(
-            pokemon = PokemonDetail(
-                id = 133,
-                name = "Eevee",
-                imageUrl = "",
-                types = listOf(PokemonType.NORMAL, PokemonType.FLYING),
-                heightInMeters = 0.5,
-                weightInKilograms = 30.5,
-                abilities = emptyList(),
-                stats = emptyList(),
-            ),
-        )
+        PokemonDetailInfo(pokemon = previewPokemonDetail)
     }
 }

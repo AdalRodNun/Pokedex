@@ -41,7 +41,7 @@ internal fun PokemonDetailQuery.Pokemon.toDomain(): PokemonDetail? {
 }
 
 private fun PokemonDetailQuery.Pokemonability.toDomain(): PokemonAbility? {
-    val name = ability?.name ?: return null
+    val name = ability?.abilitynames?.firstOrNull()?.name ?: return null
     return PokemonAbility(name = name, isHidden = is_hidden)
 }
 
