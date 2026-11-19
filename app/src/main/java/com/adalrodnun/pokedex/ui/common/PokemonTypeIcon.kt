@@ -1,6 +1,7 @@
 package com.adalrodnun.pokedex.ui.common
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -9,7 +10,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -25,17 +29,29 @@ fun PokemonTypeIcon(
     modifier: Modifier = Modifier,
     size: Dp = 24.dp,
 ) {
+    val painter = painterResource(type.toIconRes())
+
     Surface(
         modifier = modifier.size(size),
         shape = CircleShape,
         color = type.toColor()
     ) {
-        Icon(
-            modifier = Modifier.padding(size * 0.2f),
-            painter = painterResource(type.toIconRes()),
-            contentDescription = stringResource(type.toLabelRes()),
-            tint = Color.White,
-        )
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                modifier = Modifier
+                    .padding(size * 0.2f)
+                    .blur(2.dp, edgeTreatment = BlurredEdgeTreatment.Unbounded),
+                painter = painter,
+                contentDescription = null,
+                tint = Color.Black.copy(alpha = 0.4f),
+            )
+            Icon(
+                modifier = Modifier.padding(size * 0.2f),
+                painter = painter,
+                contentDescription = stringResource(type.toLabelRes()),
+                tint = Color.White,
+            )
+        }
     }
 }
 
