@@ -1,6 +1,8 @@
 package com.adalrodnun.pokedex.ui.pokemonlist
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.ui.common.PokemonImage
+import com.adalrodnun.pokedex.ui.common.PokemonTypeIcon
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
 
 @Composable
@@ -70,6 +73,13 @@ fun PokemonCard(
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Bold,
             )
+
+            Row(
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                pokemonItem.types.forEach { PokemonTypeIcon(type = it) }
+            }
         }
     }
 }
@@ -85,6 +95,23 @@ fun PokemonCardPreview() {
                 name = "Crabominable",
                 imageUrl = "",
                 types = listOf(PokemonType.FIGHTING, PokemonType.ICE)
+            ),
+            onClick = {}
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+fun PokemonCardSingleTypePreview() {
+    PokemonPreviewContainer {
+        PokemonCard(
+            modifier = Modifier.width(110.dp),
+            pokemonItem = PokemonListItem(
+                id = 133,
+                name = "Eevee",
+                imageUrl = "",
+                types = listOf(PokemonType.NORMAL)
             ),
             onClick = {}
         )
