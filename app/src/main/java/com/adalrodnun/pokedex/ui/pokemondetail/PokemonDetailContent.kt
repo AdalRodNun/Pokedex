@@ -74,7 +74,7 @@ private fun PokemonDetailContentSuccessPreview() {
                 isLoading = false,
                 pokemon = PokemonDetail(
                     id = 133,
-                    name = "eevee",
+                    name = "Eevee",
                     imageUrl = "",
                     types = listOf(PokemonType.NORMAL),
                     heightInMeters = 0.3,

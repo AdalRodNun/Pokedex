@@ -35,7 +35,6 @@ internal fun PokemonDetailInfo(
     pokemon: PokemonDetail,
     modifier: Modifier = Modifier,
 ) {
-    val displayName = pokemon.name.replaceFirstChar { it.uppercase() }
     val mainTypeColor = pokemon.types.firstOrNull()?.toColor() ?: MaterialTheme.colorScheme.surfaceVariant
 
     Column(
@@ -66,7 +65,7 @@ internal fun PokemonDetailInfo(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = displayName,
+                text = pokemon.name,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
             )

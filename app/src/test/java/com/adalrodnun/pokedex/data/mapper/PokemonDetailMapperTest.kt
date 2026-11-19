@@ -24,7 +24,7 @@ class PokemonDetailMapperTest {
         // Given: PokeAPI sends height in decimeters and weight in hectograms
         val pokemon = PokemonDetailQuery.Pokemon(
             id = 133,
-            name = "eevee",
+            pokemonspecy = species("Eevee"),
             height = 3,
             weight = 65,
             pokemontypes = types("normal"),
@@ -42,7 +42,7 @@ class PokemonDetailMapperTest {
         assertEquals(
             PokemonDetail(
                 id = 133,
-                name = "eevee",
+                name = "Eevee",
                 imageUrl = "${POKEMON_IMAGE_BASE_URL}133.png",
                 types = listOf(PokemonType.NORMAL),
                 heightInMeters = 0.3,
@@ -58,6 +58,30 @@ class PokemonDetailMapperTest {
             ),
             detail,
         )
+    }
+
+    @Test
+    fun `GIVEN a pokemon without species, WHEN mapped, THEN the name is empty`() {
+        // Given
+        val pokemon = pokemon(pokemonspecy = null)
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        assertEquals("", detail?.name)
+    }
+
+    @Test
+    fun `GIVEN a species without an english name, WHEN mapped, THEN the name is empty`() {
+        // Given
+        val pokemon = pokemon(pokemonspecy = species())
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        assertEquals("", detail?.name)
     }
 
     @Test
@@ -153,7 +177,7 @@ class PokemonDetailMapperTest {
 
     @Test
     fun `GIVEN a valid response with no pokemon, WHEN converted, THEN returns NotFound`() {
-        // Given: the name doesn't exist
+        // Given: the id doesn't exist
         val response = response().data(PokemonDetailQuery.Data(pokemon = emptyList())).build()
 
         // When
@@ -177,7 +201,7 @@ class PokemonDetailMapperTest {
 
     @Test
     fun `GIVEN GraphQL errors and no pokemon, WHEN converted, THEN returns Server instead of NotFound`() {
-        // Given: an empty list next to errors means the query failed, not that the name doesn't exist
+        // Given: an empty list next to errors means the query failed, not that the id doesn't exist
         val response = response()
             .data(PokemonDetailQuery.Data(pokemon = emptyList()))
             .errors(listOf(Error.Builder(message = "field 'foo' not found").build()))
@@ -208,6 +232,7 @@ class PokemonDetailMapperTest {
     )
 
     private fun pokemon(
+        pokemonspecy: PokemonDetailQuery.Pokemonspecy? = species("Bulbasaur"),
         height: Int? = 7,
         weight: Int? = 69,
         pokemontypes: List<PokemonDetailQuery.Pokemontype> = types("grass"),
@@ -215,12 +240,16 @@ class PokemonDetailMapperTest {
         pokemonstats: List<PokemonDetailQuery.Pokemonstat> = emptyList(),
     ) = PokemonDetailQuery.Pokemon(
         id = 1,
-        name = "bulbasaur",
+        pokemonspecy = pokemonspecy,
         height = height,
         weight = weight,
         pokemontypes = pokemontypes,
         pokemonabilities = pokemonabilities,
         pokemonstats = pokemonstats,
+    )
+
+    private fun species(vararg names: String) = PokemonDetailQuery.Pokemonspecy(
+        pokemonspeciesnames = names.map { PokemonDetailQuery.Pokemonspeciesname(name = it) },
     )
 
     private fun types(vararg names: String) = names.map {
