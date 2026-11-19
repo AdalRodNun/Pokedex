@@ -29,8 +29,8 @@ class PokemonDetailMapperTest {
             weight = 65,
             pokemontypes = types("normal"),
             pokemonabilities = listOf(
-                ability(name = "run-away", isHidden = false),
-                ability(name = "anticipation", isHidden = true),
+                ability(name = "Run Away", isHidden = false),
+                ability(name = "Anticipation", isHidden = true),
             ),
             pokemonstats = listOf(stat(name = "hp", base = 55), stat(name = "speed", base = 55)),
         )
@@ -48,8 +48,8 @@ class PokemonDetailMapperTest {
                 heightInMeters = 0.3,
                 weightInKilograms = 6.5,
                 abilities = listOf(
-                    PokemonAbility(name = "run-away", isHidden = false),
-                    PokemonAbility(name = "anticipation", isHidden = true),
+                    PokemonAbility(name = "Run Away", isHidden = false),
+                    PokemonAbility(name = "Anticipation", isHidden = true),
                 ),
                 stats = listOf(
                     PokemonStat(type = StatType.HP, baseValue = 55),
@@ -131,7 +131,7 @@ class PokemonDetailMapperTest {
         val pokemon = pokemon(
             pokemonabilities = listOf(
                 PokemonDetailQuery.Pokemonability(is_hidden = false, ability = null),
-                ability(name = "blaze", isHidden = false),
+                ability(name = "Blaze", isHidden = false),
             ),
         )
 
@@ -140,7 +140,28 @@ class PokemonDetailMapperTest {
 
         // Then
         requireNotNull(detail)
-        assertEquals(listOf(PokemonAbility(name = "blaze", isHidden = false)), detail.abilities)
+        assertEquals(listOf(PokemonAbility(name = "Blaze", isHidden = false)), detail.abilities)
+    }
+
+    @Test
+    fun `GIVEN an ability without an english name, WHEN mapped, THEN it is ignored`() {
+        // Given
+        val pokemon = pokemon(
+            pokemonabilities = listOf(
+                PokemonDetailQuery.Pokemonability(
+                    is_hidden = true,
+                    ability = PokemonDetailQuery.Ability(abilitynames = emptyList()),
+                ),
+                ability(name = "Blaze", isHidden = false),
+            ),
+        )
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        requireNotNull(detail)
+        assertEquals(listOf(PokemonAbility(name = "Blaze", isHidden = false)), detail.abilities)
     }
 
     @Test
@@ -258,7 +279,9 @@ class PokemonDetailMapperTest {
 
     private fun ability(name: String, isHidden: Boolean) = PokemonDetailQuery.Pokemonability(
         is_hidden = isHidden,
-        ability = PokemonDetailQuery.Ability(name = name),
+        ability = PokemonDetailQuery.Ability(
+            abilitynames = listOf(PokemonDetailQuery.Abilityname(name = name)),
+        ),
     )
 
     private fun stat(name: String, base: Int) = PokemonDetailQuery.Pokemonstat(

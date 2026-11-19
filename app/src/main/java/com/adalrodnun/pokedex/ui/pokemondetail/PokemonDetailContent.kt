@@ -17,11 +17,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.adalrodnun.pokedex.R
 import com.adalrodnun.pokedex.domain.model.DomainError
-import com.adalrodnun.pokedex.domain.model.PokemonDetail
-import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.ui.common.ErrorState
 import com.adalrodnun.pokedex.ui.preview.PokedexPreviewTheme
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
+import com.adalrodnun.pokedex.ui.preview.previewPokemonDetail
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,16 +71,7 @@ private fun PokemonDetailContentSuccessPreview() {
         PokemonDetailContent(
             uiState = PokemonDetailUiState(
                 isLoading = false,
-                pokemon = PokemonDetail(
-                    id = 133,
-                    name = "Eevee",
-                    imageUrl = "",
-                    types = listOf(PokemonType.NORMAL),
-                    heightInMeters = 0.3,
-                    weightInKilograms = 6.5,
-                    abilities = emptyList(),
-                    stats = emptyList(),
-                ),
+                pokemon = previewPokemonDetail,
             ),
             onEvent = {},
             onBack = {},

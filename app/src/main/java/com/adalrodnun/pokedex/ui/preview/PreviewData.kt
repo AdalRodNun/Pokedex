@@ -7,13 +7,39 @@ import androidx.paging.LoadStates
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
+import com.adalrodnun.pokedex.domain.model.PokemonAbility
+import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
+import com.adalrodnun.pokedex.domain.model.PokemonStat
 import com.adalrodnun.pokedex.domain.model.PokemonType
+import com.adalrodnun.pokedex.domain.model.StatType
 import kotlinx.coroutines.flow.flowOf
 
 val previewPokemonList = List(8) { index ->
     PokemonListItem(index + 1, "Eevee", "", listOf(PokemonType.NORMAL))
 }
+
+val previewPokemonDetail = PokemonDetail(
+    id = 133,
+    name = "Eevee",
+    imageUrl = "",
+    types = listOf(PokemonType.NORMAL),
+    heightInMeters = 0.3,
+    weightInKilograms = 6.5,
+    abilities = listOf(
+        PokemonAbility(name = "Run Away", isHidden = false),
+        PokemonAbility(name = "Adaptability", isHidden = false),
+        PokemonAbility(name = "Anticipation", isHidden = true),
+    ),
+    stats = listOf(
+        PokemonStat(type = StatType.HP, baseValue = 55),
+        PokemonStat(type = StatType.ATTACK, baseValue = 55),
+        PokemonStat(type = StatType.DEFENSE, baseValue = 50),
+        PokemonStat(type = StatType.SPECIAL_ATTACK, baseValue = 45),
+        PokemonStat(type = StatType.SPECIAL_DEFENSE, baseValue = 65),
+        PokemonStat(type = StatType.SPEED, baseValue = 55),
+    ),
+)
 
 @Composable
 fun <T : Any> rememberPreviewPagingItems(

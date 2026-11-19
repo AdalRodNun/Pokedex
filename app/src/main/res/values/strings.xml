@@ -17,6 +17,8 @@
     <string name="detail_weight">Weight</string>
     <string name="detail_height_value">%1$.1f m</string>
     <string name="detail_weight_value">%1$.1f kg</string>
+    <string name="detail_abilities">Abilities</string>
+    <string name="detail_hidden_ability">Hidden</string>
 
     <!-- Pokémon types -->
     <string name="type_normal">Normal</string>
