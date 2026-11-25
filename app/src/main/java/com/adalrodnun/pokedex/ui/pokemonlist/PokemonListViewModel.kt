@@ -24,8 +24,7 @@ class PokemonListViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(PokemonListUiState())
     val uiState: StateFlow<PokemonListUiState> = _uiState.asStateFlow()
 
-    val pokemonList: Flow<PagingData<PokemonListItem>> =
-        repository.getPokemonList().cachedIn(viewModelScope)
+    val pokemonList: Flow<PagingData<PokemonListItem>> = repository.getPokemonList().cachedIn(viewModelScope)
 
     private val _navigationEvent = Channel<Int>()
     val navigationEvent: Flow<Int> = _navigationEvent.receiveAsFlow()
