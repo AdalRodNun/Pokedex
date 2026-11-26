@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.adalrodnun.pokedex.domain.model.DomainResult
-import com.adalrodnun.pokedex.domain.repository.PokemonRepository
+import com.adalrodnun.pokedex.domain.usecase.GetPokemonDetailUseCase
 import com.adalrodnun.pokedex.ui.navigation.RoutingNames.PokemonDetailRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,7 +18,7 @@ import javax.inject.Inject
 @HiltViewModel
 class PokemonDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    private val repository: PokemonRepository,
+    private val getPokemonDetail: GetPokemonDetailUseCase,
 ) : ViewModel() {
 
     private val pokemonId = savedStateHandle.toRoute<PokemonDetailRoute>().pokemonId
@@ -40,7 +40,7 @@ class PokemonDetailViewModel @Inject constructor(
         _uiState.update { it.copy(isLoading = true, error = null) }
 
         viewModelScope.launch {
-            when (val result = repository.getPokemonInfo(pokemonId)) {
+            when (val result = getPokemonDetail(pokemonId)) {
                 is DomainResult.Success -> _uiState.update {
                     it.copy(pokemon = result.data, isLoading = false)
                 }

@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
-import com.adalrodnun.pokedex.domain.repository.PokemonRepository
+import com.adalrodnun.pokedex.domain.usecase.GetPokemonListUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -18,14 +18,14 @@ import javax.inject.Inject
 
 @HiltViewModel
 class PokemonListViewModel @Inject constructor(
-    repository: PokemonRepository
+    getPokemonList: GetPokemonListUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PokemonListUiState())
     val uiState: StateFlow<PokemonListUiState> = _uiState.asStateFlow()
 
     val pokemonList: Flow<PagingData<PokemonListItem>> =
-        repository.getPokemonList().cachedIn(viewModelScope)
+        getPokemonList().cachedIn(viewModelScope)
 
     private val _navigationEvent = Channel<Int>()
     val navigationEvent: Flow<Int> = _navigationEvent.receiveAsFlow()
