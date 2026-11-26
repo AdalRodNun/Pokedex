@@ -29,7 +29,7 @@ import com.adalrodnun.pokedex.ui.preview.rememberPreviewPagingItems
 @Composable
 fun PokemonListGrid(
     pokemonList: LazyPagingItems<PokemonListItem>,
-    onEvent: (PokemonListEvent) -> Unit,
+    onPokemonClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyVerticalGrid(
@@ -46,7 +46,7 @@ fun PokemonListGrid(
             val pokemon = pokemonList[index] ?: return@items
             PokemonCard(
                 pokemonItem = pokemon,
-                onClick = { onEvent(PokemonListEvent.PokemonClicked(pokemon.id)) }
+                onClick = { onPokemonClick(pokemon.id) }
             )
         }
 
@@ -91,7 +91,7 @@ fun PokemonListGridPreview() {
     PokemonPreviewContainer {
         PokemonListGrid(
             pokemonList = rememberPreviewPagingItems(items = previewPokemonList),
-            onEvent = {},
+            onPokemonClick = {},
         )
     }
 }
@@ -105,7 +105,7 @@ fun PokemonListGridAppendLoadingPreview() {
                 items = previewPokemonList,
                 append = LoadState.Loading,
             ),
-            onEvent = {},
+            onPokemonClick = {},
         )
     }
 }
@@ -119,7 +119,7 @@ fun PokemonListGridAppendErrorPreview() {
                 items = previewPokemonList,
                 append = LoadState.Error(DomainException(DomainError.Network)),
             ),
-            onEvent = {},
+            onPokemonClick = {},
         )
     }
 }
