@@ -14,17 +14,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 
 @HiltViewModel
-class PokemonListViewModel @Inject constructor(
-    getPokemonList: GetPokemonListUseCase,
-) : ViewModel() {
+class PokemonListViewModel @Inject constructor(getPokemonList: GetPokemonListUseCase) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PokemonListUiState())
     val uiState: StateFlow<PokemonListUiState> = _uiState.asStateFlow()
 
-    val pokemonList: Flow<PagingData<PokemonListItem>> =
-        getPokemonList().cachedIn(viewModelScope)
+    val pokemonList: Flow<PagingData<PokemonListItem>> = getPokemonList().cachedIn(viewModelScope)
 
-    fun onEvent(event: PokemonListEvent) {
-        when (event) {}
-    }
+    fun onEvent(event: PokemonListEvent) {}
 }
