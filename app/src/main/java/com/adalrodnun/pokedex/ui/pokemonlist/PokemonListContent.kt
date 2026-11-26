@@ -33,6 +33,7 @@ fun PokemonListContent(
     uiState: PokemonListUiState,
     pokemonList: LazyPagingItems<PokemonListItem>,
     onEvent: (PokemonListEvent) -> Unit,
+    onPokemonClick: (Int) -> Unit,
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -70,7 +71,7 @@ fun PokemonListContent(
                         else -> PokemonListGrid(
                             modifier = Modifier.fillMaxSize(),
                             pokemonList = pokemonList,
-                            onEvent = onEvent,
+                            onPokemonClick = onPokemonClick,
                         )
                     }
                 }
@@ -87,6 +88,7 @@ fun PokemonListContentPreview() {
             uiState = PokemonListUiState(),
             pokemonList = rememberPreviewPagingItems(items = previewPokemonList),
             onEvent = {},
+            onPokemonClick = {},
         )
     }
 }
@@ -99,6 +101,7 @@ fun PokemonListContentLoadingPreview() {
             uiState = PokemonListUiState(),
             pokemonList = rememberPreviewPagingItems(refresh = LoadState.Loading),
             onEvent = {},
+            onPokemonClick = {},
         )
     }
 }
@@ -113,6 +116,7 @@ fun PokemonListContentErrorPreview() {
                 refresh = LoadState.Error(DomainException(DomainError.Network)),
             ),
             onEvent = {},
+            onPokemonClick = {},
         )
     }
 }
