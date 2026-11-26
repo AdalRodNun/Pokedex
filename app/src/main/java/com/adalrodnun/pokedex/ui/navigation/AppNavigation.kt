@@ -8,6 +8,7 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import com.adalrodnun.pokedex.ui.pokemondetail.PokemonDetailScreen
 import com.adalrodnun.pokedex.ui.pokemonlist.PokemonListScreen
 
@@ -28,11 +29,16 @@ fun AppNavigation(navController: NavHostController) {
             PokemonListScreen(
                 onPokemonClick = dropUnlessResumedWith { pokemonId: Int ->
                     navController.navigate(RoutingNames.PokemonDetailRoute(pokemonId))
-                }
+                },
             )
         }
-        composable<RoutingNames.PokemonDetailRoute> {
-            PokemonDetailScreen(onBack = dropUnlessResumed { navController.navigateUp() })
+        composable<RoutingNames.PokemonDetailRoute> { backStackEntry ->
+            val route = backStackEntry.toRoute<RoutingNames.PokemonDetailRoute>()
+
+            PokemonDetailScreen(
+                pokemonId = route.pokemonId,
+                onBack = dropUnlessResumed { navController.navigateUp() },
+            )
         }
     }
 }
