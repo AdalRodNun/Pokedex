@@ -30,23 +30,27 @@ An Android Pokédex built as a portfolio project to practice **modern Android de
 ## Architecture
 ```mermaid
 flowchart LR
-    UI["ui<br/>Compose screens + ViewModels"] --> Domain["domain<br/>models + repository interfaces<br/>(pure Kotlin)"]
+    UI["ui<br/>Compose screens + ViewModels"] --> Domain["domain<br/>models, use cases,<br/>repository interfaces<br/>(pure Kotlin)"]
     Data["data<br/>Apollo + mappers + repository impl"] --> Domain
 ```
 - **Dependency rule:** `ui → domain ← data`. `domain` is pure Kotlin: no Android, no Apollo.
+- ViewModels depend on **use cases** (`GetPokemonListUseCase`, `GetPokemonDetailUseCase`), not on the repository: each screen depends on a single action.
 - Apollo-generated models never leave `data`; they're mapped to domain models with extension functions.
 - Each screen is split into a stateful `XScreen` (gets the ViewModel, exposes navigation callbacks) and a stateless `XContent` (state + events, with previews).
+- **Single activity:** `MainActivity` only hosts the theme and the `NavHost`; every screen is a composable.
 - Navigation lives only in `AppNavigation`; screens don't know about `NavController`.
 
 ## Technical decisions
 - **GraphQL instead of REST:** the REST list only returns name + URL, so showing types would need 1 + N requests. One GraphQL query returns id, species name and types per page.
+- **Use cases, even as pass-through:** today they only delegate to the repository (Google's guide marks the domain layer as optional). They keep ViewModels depending on one action instead of the whole repository, and they're where filter logic will go.
 - **Typed errors:** `DomainError` (Network, NotFound, Server, Unknown) instead of strings. The UI maps them to string resources.
 - **`PagingData` in the domain layer:** a deliberate exception. `paging-common` is pure Kotlin, and wrapping it wasn't worth the complexity. `Pager` and `PagingSource` stay in `data`.
 - **`PagingSource` takes a lambda, not `ApolloClient`:** it doesn't know about the network, so it's tested with a fake backend.
 - **Navigate by id, display species name:** the raw `pokemon.name` includes form suffixes (`toxtricity-amped`). The list shows the English species name, and navigation uses the unique id.
+- **Navigation arguments via assisted injection:** `AppNavigation` reads the route and passes the id to the screen; the ViewModel receives it through a Hilt `@AssistedFactory`. The ViewModel doesn't know about Navigation, and tests build it directly instead of mocking `SavedStateHandle.toRoute()` (which needs `Bundle` and fails on the JVM).
 
 ## Testing
-Unit tests for ViewModels, mappers and the `PagingSource`, named `GIVEN …, WHEN …, THEN …`. CI runs build, tests and lint on every PR.
+Unit tests for ViewModels, use cases, mappers and the `PagingSource`, named `GIVEN …, WHEN …, THEN …`. CI runs build, tests and lint on every PR.
 ```bash
 ./gradlew testDebugUnitTest
 ```
@@ -61,7 +65,6 @@ git clone https://github.com/AdalRodNun/Pokedex.git
 ## Roadmap
 - [ ] Search and filters (type, generation, forms)
 - [ ] Base stats in the detail screen
-- [ ] Use cases layer
 - [ ] Compose UI tests
 - [ ] Static analysis (detekt / ktlint)
 
