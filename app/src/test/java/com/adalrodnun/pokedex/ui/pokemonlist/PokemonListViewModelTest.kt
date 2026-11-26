@@ -6,7 +6,7 @@ import androidx.paging.PagingData
 import androidx.paging.testing.asSnapshot
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.domain.model.PokemonType
-import com.adalrodnun.pokedex.domain.repository.PokemonRepository
+import com.adalrodnun.pokedex.domain.usecase.GetPokemonListUseCase
 import com.adalrodnun.pokedex.testutil.MainDispatcherRule
 import io.mockk.every
 import io.mockk.mockk
@@ -21,14 +21,14 @@ class PokemonListViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val repository = mockk<PokemonRepository>()
+    private val getPokemonList = mockk<GetPokemonListUseCase>()
 
     @Test
-    fun `GIVEN the repository returns pokemon, WHEN the list is collected, THEN exposes them in order`() = runTest {
+    fun `GIVEN the use case returns pokemon, WHEN the list is collected, THEN exposes them in order`() = runTest {
         // Given
         val pokemon = listOf(pokemon(id = 1, name = "bulbasaur"), pokemon(id = 4, name = "charmander"))
-        every { repository.getPokemonList() } returns flowOf(completePagingData(pokemon))
-        val viewModel = PokemonListViewModel(repository)
+        every { getPokemonList() } returns flowOf(completePagingData(pokemon))
+        val viewModel = PokemonListViewModel(getPokemonList)
 
         // When
         val items = viewModel.pokemonList.asSnapshot()
