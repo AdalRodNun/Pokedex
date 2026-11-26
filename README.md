@@ -4,12 +4,6 @@
 
 An Android Pokédex built as a portfolio project to practice **modern Android development and clean code**: Clean Architecture, SOLID, unidirectional data flow and testable code. It consumes the [PokeAPI GraphQL API](https://pokeapi.co/).
 
-<p align="center">
-  <img src="docs/screenshots/list.png" width="250" alt="Pokémon list" />
-  <img src="docs/screenshots/detail.png" width="250" alt="Pokémon detail" />
-  <img src="docs/screenshots/dark.png" width="250" alt="Dark mode" />
-</p>
-
 ## Features
 - Infinite Pokémon list with **Paging 3**, loading and error states with retry.
 - Cards with species name and **type icons**; detail with image, types, height, weight and abilities (hidden ones marked).
