@@ -1,27 +1,24 @@
 package com.adalrodnun.pokedex.ui.pokemondetail
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import com.adalrodnun.pokedex.domain.model.DomainResult
 import com.adalrodnun.pokedex.domain.usecase.GetPokemonDetailUseCase
-import com.adalrodnun.pokedex.ui.navigation.RoutingNames.PokemonDetailRoute
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class PokemonDetailViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+@HiltViewModel(assistedFactory = PokemonDetailViewModel.Factory::class)
+class PokemonDetailViewModel @AssistedInject constructor(
+    @Assisted private val pokemonId: Int,
     private val getPokemonDetail: GetPokemonDetailUseCase,
 ) : ViewModel() {
-
-    private val pokemonId = savedStateHandle.toRoute<PokemonDetailRoute>().pokemonId
 
     private val _uiState = MutableStateFlow(PokemonDetailUiState())
     val uiState: StateFlow<PokemonDetailUiState> = _uiState.asStateFlow()
@@ -49,5 +46,10 @@ class PokemonDetailViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    @AssistedFactory
+    interface Factory {
+        fun create(pokemonId: Int): PokemonDetailViewModel
     }
 }

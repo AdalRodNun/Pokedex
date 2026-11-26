@@ -1,26 +1,18 @@
 package com.adalrodnun.pokedex.ui.pokemondetail
 
-import androidx.lifecycle.SavedStateHandle
-import androidx.navigation.toRoute
 import com.adalrodnun.pokedex.domain.model.DomainError
 import com.adalrodnun.pokedex.domain.model.DomainResult
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.domain.usecase.GetPokemonDetailUseCase
 import com.adalrodnun.pokedex.testutil.MainDispatcherRule
-import com.adalrodnun.pokedex.ui.navigation.RoutingNames.PokemonDetailRoute
 import io.mockk.coEvery
 import io.mockk.coVerify
-import io.mockk.every
 import io.mockk.mockk
-import io.mockk.mockkStatic
-import io.mockk.unmockkAll
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -32,18 +24,8 @@ class PokemonDetailViewModelTest {
 
     private val getPokemonDetail = mockk<GetPokemonDetailUseCase>()
 
-    @Before
-    fun setUp() {
-        mockkStatic("androidx.navigation.SavedStateHandleKt")
-    }
-
-    @After
-    fun tearDown() {
-        unmockkAll()
-    }
-
     @Test
-    fun `GIVEN a route with a pokemon id, WHEN the ViewModel is created, THEN requests that pokemon`() = runTest {
+    fun `GIVEN a pokemon id, WHEN the ViewModel is created, THEN requests that pokemon`() = runTest {
         // Given
         coEvery { getPokemonDetail(any()) } returns DomainResult.Success(eevee())
 
@@ -169,12 +151,8 @@ class PokemonDetailViewModelTest {
         )
     }
 
-    private fun viewModel(pokemonId: Int = 133): PokemonDetailViewModel {
-        val savedStateHandle = mockk<SavedStateHandle> {
-            every { toRoute<PokemonDetailRoute>() } returns PokemonDetailRoute(pokemonId)
-        }
-        return PokemonDetailViewModel(savedStateHandle = savedStateHandle, getPokemonDetail = getPokemonDetail)
-    }
+    private fun viewModel(pokemonId: Int = 133) =
+        PokemonDetailViewModel(pokemonId = pokemonId, getPokemonDetail = getPokemonDetail)
 
     private fun eevee() = PokemonDetail(
         id = 133,
