@@ -1,19 +1,26 @@
-*.iml
+# Gradle / build
 .gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-.idea/deviceManager.xml
-/.idea/assetWizardSettings.xml
-/.idea/deploymentTargetSelector.xml
-.DS_Store
+.kotlin
 /build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+
+# Android Studio
+*.iml
+/.idea/assetWizardSettings.xml
+/.idea/caches
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+/.idea/jsonSchemas.xml
+/.idea/libraries
+/.idea/modules.xml
+/.idea/navEditor.xml
+/.idea/workspace.xml
+
+# macOS
+.DS_Store
+
+# Claude Code
 .claude/
-CLAUDE.md
