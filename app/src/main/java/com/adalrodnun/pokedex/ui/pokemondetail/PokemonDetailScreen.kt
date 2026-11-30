@@ -7,8 +7,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun PokemonDetailScreen(
+    pokemonId: Int,
     onBack: () -> Unit,
-    viewModel: PokemonDetailViewModel = hiltViewModel(),
+    viewModel: PokemonDetailViewModel = hiltViewModel(
+        creationCallback = { factory: PokemonDetailViewModel.Factory ->
+            factory.create(pokemonId)
+        }
+    ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 

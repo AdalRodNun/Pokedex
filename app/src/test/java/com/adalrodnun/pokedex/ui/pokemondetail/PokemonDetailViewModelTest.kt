@@ -1,26 +1,18 @@
 package com.adalrodnun.pokedex.ui.pokemondetail
 
-import androidx.lifecycle.SavedStateHandle
-import androidx.navigation.toRoute
 import com.adalrodnun.pokedex.domain.model.DomainError
 import com.adalrodnun.pokedex.domain.model.DomainResult
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonType
-import com.adalrodnun.pokedex.domain.repository.PokemonRepository
+import com.adalrodnun.pokedex.domain.usecase.GetPokemonDetailUseCase
 import com.adalrodnun.pokedex.testutil.MainDispatcherRule
-import com.adalrodnun.pokedex.ui.navigation.RoutingNames.PokemonDetailRoute
 import io.mockk.coEvery
 import io.mockk.coVerify
-import io.mockk.every
 import io.mockk.mockk
-import io.mockk.mockkStatic
-import io.mockk.unmockkAll
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -30,35 +22,25 @@ class PokemonDetailViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val repository = mockk<PokemonRepository>()
-
-    @Before
-    fun setUp() {
-        mockkStatic("androidx.navigation.SavedStateHandleKt")
-    }
-
-    @After
-    fun tearDown() {
-        unmockkAll()
-    }
+    private val getPokemonDetail = mockk<GetPokemonDetailUseCase>()
 
     @Test
-    fun `GIVEN a route with a pokemon id, WHEN the ViewModel is created, THEN requests that pokemon`() = runTest {
+    fun `GIVEN a pokemon id, WHEN the ViewModel is created, THEN requests that pokemon`() = runTest {
         // Given
-        coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Success(eevee())
+        coEvery { getPokemonDetail(any()) } returns DomainResult.Success(eevee())
 
         // When
         viewModel(pokemonId = 133)
         advanceUntilIdle()
 
         // Then
-        coVerify(exactly = 1) { repository.getPokemonInfo(133) }
+        coVerify(exactly = 1) { getPokemonDetail(133) }
     }
 
     @Test
     fun `GIVEN a pending request, WHEN the ViewModel is created, THEN the state is loading`() = runTest {
         // Given
-        coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Success(eevee())
+        coEvery { getPokemonDetail(any()) } returns DomainResult.Success(eevee())
 
         // When: coroutines haven't run yet
         val viewModel = viewModel()
@@ -68,9 +50,9 @@ class PokemonDetailViewModelTest {
     }
 
     @Test
-    fun `GIVEN the repository succeeds, WHEN loaded, THEN shows the pokemon`() = runTest {
+    fun `GIVEN the use case succeeds, WHEN loaded, THEN shows the pokemon`() = runTest {
         // Given
-        coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Success(eevee())
+        coEvery { getPokemonDetail(any()) } returns DomainResult.Success(eevee())
 
         // When
         val viewModel = viewModel()
@@ -86,7 +68,7 @@ class PokemonDetailViewModelTest {
     @Test
     fun `GIVEN the pokemon does not exist, WHEN loaded, THEN shows a NotFound error`() = runTest {
         // Given
-        coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Error(DomainError.NotFound)
+        coEvery { getPokemonDetail(any()) } returns DomainResult.Error(DomainError.NotFound)
 
         // When
         val viewModel = viewModel()
@@ -102,7 +84,7 @@ class PokemonDetailViewModelTest {
     @Test
     fun `GIVEN a failed load, WHEN Retry succeeds, THEN shows the pokemon and clears the error`() = runTest {
         // Given: first call fails, the second one succeeds
-        coEvery { repository.getPokemonInfo(any()) } returnsMany listOf(
+        coEvery { getPokemonDetail(any()) } returnsMany listOf(
             DomainResult.Error(DomainError.Network),
             DomainResult.Success(eevee()),
         )
@@ -123,7 +105,7 @@ class PokemonDetailViewModelTest {
     @Test
     fun `GIVEN a load in progress, WHEN Retry is sent, THEN it does not request again`() = runTest {
         // Given: the initial load hasn't finished yet
-        coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Success(eevee())
+        coEvery { getPokemonDetail(any()) } returns DomainResult.Success(eevee())
         val viewModel = viewModel()
 
         // When
@@ -131,13 +113,13 @@ class PokemonDetailViewModelTest {
         advanceUntilIdle()
 
         // Then
-        coVerify(exactly = 1) { repository.getPokemonInfo(any()) }
+        coVerify(exactly = 1) { getPokemonDetail(any()) }
     }
 
     @Test
     fun `GIVEN an error, WHEN Retry is sent, THEN the state goes back to loading and clears the error`() = runTest {
         // Given
-        coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Error(DomainError.Network)
+        coEvery { getPokemonDetail(any()) } returns DomainResult.Error(DomainError.Network)
         val viewModel = viewModel()
         advanceUntilIdle()
 
@@ -151,7 +133,7 @@ class PokemonDetailViewModelTest {
     @Test
     fun `GIVEN a failed retry, WHEN loaded, THEN shows the new error`() = runTest {
         // Given: first call fails with Network, the retry fails with Server
-        coEvery { repository.getPokemonInfo(any()) } returnsMany listOf(
+        coEvery { getPokemonDetail(any()) } returnsMany listOf(
             DomainResult.Error(DomainError.Network),
             DomainResult.Error(DomainError.Server),
         )
@@ -169,12 +151,8 @@ class PokemonDetailViewModelTest {
         )
     }
 
-    private fun viewModel(pokemonId: Int = 133): PokemonDetailViewModel {
-        val savedStateHandle = mockk<SavedStateHandle> {
-            every { toRoute<PokemonDetailRoute>() } returns PokemonDetailRoute(pokemonId)
-        }
-        return PokemonDetailViewModel(savedStateHandle = savedStateHandle, repository = repository)
-    }
+    private fun viewModel(pokemonId: Int = 133) =
+        PokemonDetailViewModel(pokemonId = pokemonId, getPokemonDetail = getPokemonDetail)
 
     private fun eevee() = PokemonDetail(
         id = 133,
