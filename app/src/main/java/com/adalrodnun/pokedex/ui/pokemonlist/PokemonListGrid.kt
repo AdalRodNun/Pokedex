@@ -12,15 +12,16 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
+import com.adalrodnun.pokedex.R
 import com.adalrodnun.pokedex.domain.model.DomainError
 import com.adalrodnun.pokedex.domain.model.DomainException
-import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.ui.common.ErrorState
 import com.adalrodnun.pokedex.ui.common.toDomainErrorOrUnknown
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
@@ -29,7 +30,7 @@ import com.adalrodnun.pokedex.ui.preview.rememberPreviewPagingItems
 
 @Composable
 fun PokemonListGrid(
-    pokemonList: LazyPagingItems<PokemonListItem>,
+    pokemonList: LazyPagingItems<PokemonListUiItem>,
     onPokemonClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
@@ -43,14 +44,33 @@ fun PokemonListGrid(
     ) {
         items(
             count = pokemonList.itemCount,
-            key = pokemonList.itemKey { it.id },
-            contentType = pokemonList.itemContentType { "pokemon" }
+            key = pokemonList.itemKey { item ->
+                when (item) {
+                    is PokemonListUiItem.Pokemon -> item.pokemon.id
+                    is PokemonListUiItem.Header -> "generation-${item.generation.id}"
+                }
+            },
+            span = { index ->
+                if (pokemonList.peek(index) is PokemonListUiItem.Header) GridItemSpan(maxLineSpan) else GridItemSpan(1)
+            },
+            contentType = pokemonList.itemContentType { item ->
+                when (item) {
+                    is PokemonListUiItem.Pokemon -> "pokemon"
+                    is PokemonListUiItem.Header -> "generation_header"
+                }
+            },
         ) { index ->
-            val pokemon = pokemonList[index] ?: return@items
-            PokemonCard(
-                pokemonItem = pokemon,
-                onClick = { onPokemonClick(pokemon.id) }
-            )
+            when (val item = pokemonList[index] ?: return@items) {
+                is PokemonListUiItem.Header -> GenerationHeader(
+                    name = item.generation.name.ifBlank {
+                        stringResource(R.string.generation_fallback, item.generation.id)
+                    }
+                )
+                is PokemonListUiItem.Pokemon -> PokemonCard(
+                    pokemonItem = item.pokemon,
+                    onClick = { onPokemonClick(item.pokemon.id) }
+                )
+            }
         }
 
         when (val append = pokemonList.loadState.append) {

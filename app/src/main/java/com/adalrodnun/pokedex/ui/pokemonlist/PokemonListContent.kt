@@ -28,7 +28,6 @@ import androidx.paging.compose.LazyPagingItems
 import com.adalrodnun.pokedex.R
 import com.adalrodnun.pokedex.domain.model.DomainError
 import com.adalrodnun.pokedex.domain.model.DomainException
-import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.ui.common.ErrorState
 import com.adalrodnun.pokedex.ui.common.toDomainErrorOrUnknown
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
@@ -39,7 +38,7 @@ import com.adalrodnun.pokedex.ui.preview.rememberPreviewPagingItems
 @Composable
 fun PokemonListContent(
     uiState: PokemonListUiState,
-    pokemonList: LazyPagingItems<PokemonListItem>,
+    pokemonList: LazyPagingItems<PokemonListUiItem>,
     onEvent: (PokemonListEvent) -> Unit,
     onPokemonClick: (Int) -> Unit,
 ) {
