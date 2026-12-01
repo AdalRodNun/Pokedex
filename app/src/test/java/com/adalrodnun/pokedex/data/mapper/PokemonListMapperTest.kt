@@ -28,6 +28,7 @@ class PokemonListMapperTest {
         assertEquals(
             PokemonListItem(
                 id = 1,
+                pokedexNumber = 1,
                 name = "Bulbasaur",
                 imageUrl = "${POKEMON_IMAGE_BASE_URL}1.png",
                 types = listOf(PokemonType.GRASS, PokemonType.POISON),
@@ -35,6 +36,32 @@ class PokemonListMapperTest {
             ),
             item,
         )
+    }
+
+    @Test
+    fun `GIVEN an alternate form, WHEN mapped, THEN keeps its own id and takes the pokedex number from its species`() {
+        // Given: Alolan Vulpix has its own id (10103) but belongs to species #37
+        val pokemon = pokemon(id = 10103, name = "Vulpix", "ice", speciesId = 37)
+
+        // When
+        val item = pokemon.toDomain()
+
+        // Then
+        assertEquals(10103, item.id)
+        assertEquals(37, item.pokedexNumber)
+        assertEquals("${POKEMON_IMAGE_BASE_URL}10103.png", item.imageUrl)
+    }
+
+    @Test
+    fun `GIVEN a pokemon without species id, WHEN mapped, THEN the pokedex number falls back to its id`() {
+        // Given
+        val pokemon = pokemon(id = 25, name = "Pikachu", "electric", speciesId = null)
+
+        // When
+        val item = pokemon.toDomain()
+
+        // Then
+        assertEquals(25, item.pokedexNumber)
     }
 
     @Test
@@ -52,7 +79,7 @@ class PokemonListMapperTest {
     @Test
     fun `GIVEN a pokemon without species, WHEN mapped, THEN the name is empty`() {
         // Given
-        val pokemon = PokemonListQuery.Pokemon(id = 1, pokemonspecy = null, pokemontypes = emptyList())
+        val pokemon = PokemonListQuery.Pokemon(id = 1, pokemon_species_id = 1, pokemonspecy = null, pokemontypes = emptyList())
 
         // When
         val item = pokemon.toDomain()
@@ -64,7 +91,7 @@ class PokemonListMapperTest {
     @Test
     fun `GIVEN a species without an english name, WHEN mapped, THEN the name is empty`() {
         // Given
-        val pokemon = PokemonListQuery.Pokemon(id = 1, pokemonspecy = species(), pokemontypes = emptyList())
+        val pokemon = PokemonListQuery.Pokemon(id = 1, pokemon_species_id = 1, pokemonspecy = species(), pokemontypes = emptyList())
 
         // When
         val item = pokemon.toDomain()
@@ -102,6 +129,7 @@ class PokemonListMapperTest {
         // Given
         val pokemon = PokemonListQuery.Pokemon(
             id = 1,
+            pokemon_species_id = 1,
             pokemonspecy = species("Test"),
             pokemontypes = listOf(
                 PokemonListQuery.Pokemontype(type = null),
@@ -168,8 +196,10 @@ class PokemonListMapperTest {
         name: String,
         vararg types: String,
         generation: Int? = null,
+        speciesId: Int? = id,
     ) = PokemonListQuery.Pokemon(
         id = id,
+        pokemon_species_id = speciesId,
         pokemonspecy = species(name, generation = generation),
         pokemontypes = types.map { PokemonListQuery.Pokemontype(type = PokemonListQuery.Type(name = it)) },
     )

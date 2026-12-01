@@ -7,10 +7,11 @@ query PokemonList($limit: Int!, $offset: Int!) {
     pokemon(
         limit: $limit
         offset: $offset
-        order_by: {id: asc}
+        order_by: [{pokemon_species_id: asc}, {id: asc}]
         where: {is_default: {_eq: true}}
     ) {
         id
+        pokemon_species_id
         pokemonspecy {
             pokemonspeciesnames(where: {language: {name: {_eq: "en"}}}, limit: 1) {
                 name

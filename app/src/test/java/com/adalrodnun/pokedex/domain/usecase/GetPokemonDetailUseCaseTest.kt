@@ -55,6 +55,7 @@ class GetPokemonDetailUseCaseTest {
 
     private fun eevee() = PokemonDetail(
         id = 133,
+        pokedexNumber = 133,
         name = "eevee",
         imageUrl = "",
         types = listOf(PokemonType.NORMAL),

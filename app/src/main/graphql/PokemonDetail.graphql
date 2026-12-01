@@ -1,6 +1,7 @@
 query PokemonDetail($id: Int!) {
     pokemon(where: {id: {_eq: $id}}, limit: 1) {
         id
+        pokemon_species_id
         pokemonspecy {
             pokemonspeciesnames(where: {language: {name: {_eq: "en"}}}, limit: 1) {
                 name
