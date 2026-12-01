@@ -2,6 +2,7 @@ package com.adalrodnun.pokedex.ui.pokemonlist
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -30,10 +31,12 @@ import com.adalrodnun.pokedex.ui.preview.rememberPreviewPagingItems
 fun PokemonListGrid(
     pokemonList: LazyPagingItems<PokemonListItem>,
     onPokemonClick: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(),
 ) {
     LazyVerticalGrid(
         modifier = modifier,
+        contentPadding = contentPadding,
         columns = GridCells.Adaptive(110.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
