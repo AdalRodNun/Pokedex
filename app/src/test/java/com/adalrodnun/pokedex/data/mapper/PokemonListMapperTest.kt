@@ -1,7 +1,6 @@
 package com.adalrodnun.pokedex.data.mapper
 
 import com.adalrodnun.pokedex.data.remote.graphql.PokemonListQuery
-import com.adalrodnun.pokedex.domain.model.Generation
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.util.Constants.POKEMON_IMAGE_BASE_URL
@@ -19,7 +18,7 @@ class PokemonListMapperTest {
             name = "Bulbasaur",
             "grass",
             "poison",
-            generation = generation(id = 1, "Generation I"),
+            generation = 1,
         )
 
         // When
@@ -32,7 +31,7 @@ class PokemonListMapperTest {
                 name = "Bulbasaur",
                 imageUrl = "${POKEMON_IMAGE_BASE_URL}1.png",
                 types = listOf(PokemonType.GRASS, PokemonType.POISON),
-                generation = Generation(id = 1, name = "Generation I"),
+                generation = 1,
             ),
             item,
         )
@@ -48,18 +47,6 @@ class PokemonListMapperTest {
 
         // Then
         assertNull(item.generation)
-    }
-
-    @Test
-    fun `GIVEN a generation without an english name, WHEN mapped, THEN keeps the id with an empty name`() {
-        // Given: the id is enough to tell generations apart, even without a display name.
-        val pokemon = pokemon(id = 1, name = "Bulbasaur", "grass", generation = generation(id = 1))
-
-        // When
-        val item = pokemon.toDomain()
-
-        // Then
-        assertEquals(Generation(id = 1, name = ""), item.generation)
     }
 
     @Test
@@ -180,22 +167,16 @@ class PokemonListMapperTest {
         id: Int,
         name: String,
         vararg types: String,
-        generation: PokemonListQuery.Generation? = null,
+        generation: Int? = null,
     ) = PokemonListQuery.Pokemon(
         id = id,
         pokemonspecy = species(name, generation = generation),
         pokemontypes = types.map { PokemonListQuery.Pokemontype(type = PokemonListQuery.Type(name = it)) },
     )
 
-    private fun species(vararg names: String, generation: PokemonListQuery.Generation? = null) =
-        PokemonListQuery.Pokemonspecy(
-            pokemonspeciesnames = names.map { PokemonListQuery.Pokemonspeciesname(name = it) },
-            generation = generation,
-        )
-
-    private fun generation(id: Int, vararg names: String) = PokemonListQuery.Generation(
-        id = id,
-        generationnames = names.map { PokemonListQuery.Generationname(name = it) },
+    private fun species(vararg names: String, generation: Int? = null) = PokemonListQuery.Pokemonspecy(
+        pokemonspeciesnames = names.map { PokemonListQuery.Pokemonspeciesname(name = it) },
+        generation_id = generation,
     )
 
     private fun data(count: Int, pokemon: List<PokemonListQuery.Pokemon>) = PokemonListQuery.Data(

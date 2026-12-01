@@ -7,7 +7,6 @@ import androidx.paging.LoadStates
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.adalrodnun.pokedex.domain.model.Generation
 import com.adalrodnun.pokedex.domain.model.PokemonAbility
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
@@ -17,17 +16,14 @@ import com.adalrodnun.pokedex.domain.model.StatType
 import com.adalrodnun.pokedex.ui.pokemonlist.PokemonListUiItem
 import kotlinx.coroutines.flow.flowOf
 
-private val previewGenerationI = Generation(1, "Generation I")
-private val previewGenerationII = Generation(2, "Generation II")
-
 val previewPokemonList: List<PokemonListUiItem> = buildList {
-    add(PokemonListUiItem.Header(previewGenerationI))
+    add(PokemonListUiItem.Header(generation = 1))
     repeat(5) { index ->
-        add(PokemonListUiItem.Pokemon(PokemonListItem(index + 1, "Eevee", "", listOf(PokemonType.NORMAL), previewGenerationI)))
+        add(PokemonListUiItem.Pokemon(PokemonListItem(index + 1, "Eevee", "", listOf(PokemonType.NORMAL), 1)))
     }
-    add(PokemonListUiItem.Header(previewGenerationII))
+    add(PokemonListUiItem.Header(generation = 2))
     repeat(3) { index ->
-        add(PokemonListUiItem.Pokemon(PokemonListItem(index + 152, "Eevee", "", listOf(PokemonType.NORMAL), previewGenerationII)))
+        add(PokemonListUiItem.Pokemon(PokemonListItem(index + 152, "Eevee", "", listOf(PokemonType.NORMAL), 2)))
     }
 }
 
