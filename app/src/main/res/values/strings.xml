@@ -11,6 +11,9 @@
     <string name="error_server">The server is having trouble. Please try again later.</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
 
+    <!-- Pokémon list -->
+    <string name="pokemon_logo">Pokémon logo</string>
+
     <!-- Pokémon detail -->
     <string name="pokemon_number">#%1$d</string>
     <string name="detail_height">Height</string>
