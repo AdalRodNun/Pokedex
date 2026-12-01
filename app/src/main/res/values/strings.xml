@@ -13,6 +13,7 @@
 
     <!-- Pokémon list -->
     <string name="pokemon_logo">Pokémon logo</string>
+    <string name="generation_fallback">Generation %1$d</string>
 
     <!-- Pokémon detail -->
     <string name="pokemon_number">#%1$d</string>

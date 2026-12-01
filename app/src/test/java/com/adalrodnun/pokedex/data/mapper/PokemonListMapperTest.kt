@@ -1,6 +1,7 @@
 package com.adalrodnun.pokedex.data.mapper
 
 import com.adalrodnun.pokedex.data.remote.graphql.PokemonListQuery
+import com.adalrodnun.pokedex.domain.model.Generation
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.util.Constants.POKEMON_IMAGE_BASE_URL
@@ -13,7 +14,13 @@ class PokemonListMapperTest {
     @Test
     fun `GIVEN a pokemon with two types, WHEN mapped, THEN maps all fields and builds image url from id`() {
         // Given
-        val pokemon = pokemon(id = 1, name = "Bulbasaur", "grass", "poison")
+        val pokemon = pokemon(
+            id = 1,
+            name = "Bulbasaur",
+            "grass",
+            "poison",
+            generation = generation(id = 1, "Generation I"),
+        )
 
         // When
         val item = pokemon.toDomain()
@@ -25,9 +32,34 @@ class PokemonListMapperTest {
                 name = "Bulbasaur",
                 imageUrl = "${POKEMON_IMAGE_BASE_URL}1.png",
                 types = listOf(PokemonType.GRASS, PokemonType.POISON),
+                generation = Generation(id = 1, name = "Generation I"),
             ),
             item,
         )
+    }
+
+    @Test
+    fun `GIVEN a species without generation, WHEN mapped, THEN the generation is null`() {
+        // Given
+        val pokemon = pokemon(id = 1, name = "Bulbasaur", "grass", generation = null)
+
+        // When
+        val item = pokemon.toDomain()
+
+        // Then
+        assertNull(item.generation)
+    }
+
+    @Test
+    fun `GIVEN a generation without an english name, WHEN mapped, THEN keeps the id with an empty name`() {
+        // Given: the id is enough to tell generations apart, even without a display name.
+        val pokemon = pokemon(id = 1, name = "Bulbasaur", "grass", generation = generation(id = 1))
+
+        // When
+        val item = pokemon.toDomain()
+
+        // Then
+        assertEquals(Generation(id = 1, name = ""), item.generation)
     }
 
     @Test
@@ -144,14 +176,26 @@ class PokemonListMapperTest {
         assertNull(result.totalCount)
     }
 
-    private fun pokemon(id: Int, name: String, vararg types: String) = PokemonListQuery.Pokemon(
+    private fun pokemon(
+        id: Int,
+        name: String,
+        vararg types: String,
+        generation: PokemonListQuery.Generation? = null,
+    ) = PokemonListQuery.Pokemon(
         id = id,
-        pokemonspecy = species(name),
+        pokemonspecy = species(name, generation = generation),
         pokemontypes = types.map { PokemonListQuery.Pokemontype(type = PokemonListQuery.Type(name = it)) },
     )
 
-    private fun species(vararg names: String) = PokemonListQuery.Pokemonspecy(
-        pokemonspeciesnames = names.map { PokemonListQuery.Pokemonspeciesname(name = it) },
+    private fun species(vararg names: String, generation: PokemonListQuery.Generation? = null) =
+        PokemonListQuery.Pokemonspecy(
+            pokemonspeciesnames = names.map { PokemonListQuery.Pokemonspeciesname(name = it) },
+            generation = generation,
+        )
+
+    private fun generation(id: Int, vararg names: String) = PokemonListQuery.Generation(
+        id = id,
+        generationnames = names.map { PokemonListQuery.Generationname(name = it) },
     )
 
     private fun data(count: Int, pokemon: List<PokemonListQuery.Pokemon>) = PokemonListQuery.Data(

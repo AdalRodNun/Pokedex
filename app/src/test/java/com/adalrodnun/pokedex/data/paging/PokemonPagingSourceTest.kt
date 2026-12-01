@@ -164,7 +164,7 @@ class PokemonPagingSourceTest {
 
     private fun pokemonList(from: Int, count: Int) = List(count) { index ->
         val id = from + index + 1
-        PokemonListItem(id = id, name = "pokemon$id", imageUrl = "", types = emptyList())
+        PokemonListItem(id = id, name = "pokemon$id", imageUrl = "", types = emptyList(), generation = null)
     }
 
     private companion object {
