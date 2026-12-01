@@ -10,14 +10,17 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.adalrodnun.pokedex.R
 import com.adalrodnun.pokedex.ui.preview.PokedexPreviewTheme
+import com.adalrodnun.pokedex.util.toRomanNumeral
 
 @Composable
-fun GenerationHeader(name: String, modifier: Modifier = Modifier) {
+fun GenerationHeader(generation: Int, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -28,7 +31,7 @@ fun GenerationHeader(name: String, modifier: Modifier = Modifier) {
         HorizontalDivider(modifier = Modifier.weight(1f))
         Text(
             modifier = Modifier.semantics { heading() },
-            text = name,
+            text = stringResource(R.string.generation_header, generation.toRomanNumeral()),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
@@ -40,6 +43,6 @@ fun GenerationHeader(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun GenerationHeaderPreview() {
     PokedexPreviewTheme {
-        GenerationHeader(name = "Generation I")
+        GenerationHeader(generation = 1)
     }
 }

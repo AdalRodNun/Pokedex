@@ -7,7 +7,6 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.testing.asPagingSourceFactory
 import androidx.paging.testing.asSnapshot
-import com.adalrodnun.pokedex.domain.model.Generation
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.domain.usecase.GetPokemonListUseCase
@@ -126,7 +125,7 @@ class PokemonListViewModelTest {
         ),
     )
 
-    private fun pokemon(id: Int, generation: Generation?) = PokemonListItem(
+    private fun pokemon(id: Int, generation: Int?) = PokemonListItem(
         id = id,
         name = "pokemon$id",
         imageUrl = "",
@@ -135,7 +134,7 @@ class PokemonListViewModelTest {
     )
 
     private companion object {
-        val GEN_I = Generation(id = 1, name = "Generation I")
-        val GEN_II = Generation(id = 2, name = "Generation II")
+        const val GEN_I = 1
+        const val GEN_II = 2
     }
 }

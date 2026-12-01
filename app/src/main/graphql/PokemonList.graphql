@@ -15,12 +15,7 @@ query PokemonList($limit: Int!, $offset: Int!) {
             pokemonspeciesnames(where: {language: {name: {_eq: "en"}}}, limit: 1) {
                 name
             }
-            generation {
-                id
-                generationnames(where: {language: {name: {_eq: "en"}}}, limit: 1) {
-                    name
-                }
-            }
+            generation_id
         }
         pokemontypes(order_by: {slot: asc}) {
             type {

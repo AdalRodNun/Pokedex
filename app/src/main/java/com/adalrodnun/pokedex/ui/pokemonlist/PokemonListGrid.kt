@@ -12,14 +12,12 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
-import com.adalrodnun.pokedex.R
 import com.adalrodnun.pokedex.domain.model.DomainError
 import com.adalrodnun.pokedex.domain.model.DomainException
 import com.adalrodnun.pokedex.ui.common.ErrorState
@@ -47,7 +45,7 @@ fun PokemonListGrid(
             key = pokemonList.itemKey { item ->
                 when (item) {
                     is PokemonListUiItem.Pokemon -> item.pokemon.id
-                    is PokemonListUiItem.Header -> "generation-${item.generation.id}"
+                    is PokemonListUiItem.Header -> "generation-${item.generation}"
                 }
             },
             span = { index ->
@@ -61,11 +59,7 @@ fun PokemonListGrid(
             },
         ) { index ->
             when (val item = pokemonList[index] ?: return@items) {
-                is PokemonListUiItem.Header -> GenerationHeader(
-                    name = item.generation.name.ifBlank {
-                        stringResource(R.string.generation_fallback, item.generation.id)
-                    }
-                )
+                is PokemonListUiItem.Header -> GenerationHeader(generation = item.generation)
                 is PokemonListUiItem.Pokemon -> PokemonCard(
                     pokemonItem = item.pokemon,
                     onClick = { onPokemonClick(item.pokemon.id) }

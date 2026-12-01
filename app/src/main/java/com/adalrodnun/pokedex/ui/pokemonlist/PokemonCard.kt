@@ -20,7 +20,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.adalrodnun.pokedex.domain.model.Generation
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.ui.common.PokemonImage
@@ -96,7 +95,7 @@ fun PokemonCardPreview() {
                 name = "Crabominable",
                 imageUrl = "",
                 types = listOf(PokemonType.FIGHTING, PokemonType.ICE),
-                generation = Generation(id = 7, name = "Generation VII")
+                generation = 7
             ),
             onClick = {}
         )
@@ -114,7 +113,7 @@ fun PokemonCardSingleTypePreview() {
                 name = "Eevee",
                 imageUrl = "",
                 types = listOf(PokemonType.NORMAL),
-                generation = Generation(id = 1, name = "Generation I")
+                generation = 1
             ),
             onClick = {}
         )
