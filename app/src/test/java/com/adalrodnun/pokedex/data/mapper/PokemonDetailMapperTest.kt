@@ -24,6 +24,7 @@ class PokemonDetailMapperTest {
         // Given: PokeAPI sends height in decimeters and weight in hectograms
         val pokemon = PokemonDetailQuery.Pokemon(
             id = 133,
+            pokemon_species_id = 133,
             pokemonspecy = species("Eevee"),
             height = 3,
             weight = 65,
@@ -42,6 +43,7 @@ class PokemonDetailMapperTest {
         assertEquals(
             PokemonDetail(
                 id = 133,
+                pokedexNumber = 133,
                 name = "Eevee",
                 imageUrl = "${POKEMON_IMAGE_BASE_URL}133.png",
                 types = listOf(PokemonType.NORMAL),
@@ -58,6 +60,32 @@ class PokemonDetailMapperTest {
             ),
             detail,
         )
+    }
+
+    @Test
+    fun `GIVEN an alternate form, WHEN mapped, THEN keeps its own id and takes the pokedex number from its species`() {
+        // Given: Alolan Vulpix has its own id (10103) but belongs to species #37
+        val pokemon = pokemon(id = 10103, speciesId = 37)
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        assertEquals(10103, detail?.id)
+        assertEquals(37, detail?.pokedexNumber)
+        assertEquals("${POKEMON_IMAGE_BASE_URL}10103.png", detail?.imageUrl)
+    }
+
+    @Test
+    fun `GIVEN a pokemon without species id, WHEN mapped, THEN the pokedex number falls back to its id`() {
+        // Given
+        val pokemon = pokemon(id = 25, speciesId = null)
+
+        // When
+        val detail = pokemon.toDomain()
+
+        // Then
+        assertEquals(25, detail?.pokedexNumber)
     }
 
     @Test
@@ -253,6 +281,8 @@ class PokemonDetailMapperTest {
     )
 
     private fun pokemon(
+        id: Int = 1,
+        speciesId: Int? = id,
         pokemonspecy: PokemonDetailQuery.Pokemonspecy? = species("Bulbasaur"),
         height: Int? = 7,
         weight: Int? = 69,
@@ -260,7 +290,8 @@ class PokemonDetailMapperTest {
         pokemonabilities: List<PokemonDetailQuery.Pokemonability> = emptyList(),
         pokemonstats: List<PokemonDetailQuery.Pokemonstat> = emptyList(),
     ) = PokemonDetailQuery.Pokemon(
-        id = 1,
+        id = id,
+        pokemon_species_id = speciesId,
         pokemonspecy = pokemonspecy,
         height = height,
         weight = weight,

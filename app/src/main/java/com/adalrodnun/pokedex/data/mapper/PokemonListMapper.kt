@@ -12,6 +12,7 @@ internal fun PokemonListQuery.Data.toDomain() = PokemonListResult(
 
 internal fun PokemonListQuery.Pokemon.toDomain() = PokemonListItem(
     id = id,
+    pokedexNumber = pokemon_species_id ?: id,
     name = pokemonspecy?.pokemonspeciesnames?.firstOrNull()?.name.orEmpty(),
     imageUrl = "$POKEMON_IMAGE_BASE_URL$id.png",
     types = pokemontypes.mapNotNull { it.type?.name?.toPokemonType() },

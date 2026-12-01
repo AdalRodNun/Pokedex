@@ -60,7 +60,7 @@ internal fun PokemonDetailInfo(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = stringResource(R.string.pokemon_number, pokemon.id),
+                text = stringResource(R.string.pokemon_number, pokemon.pokedexNumber),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

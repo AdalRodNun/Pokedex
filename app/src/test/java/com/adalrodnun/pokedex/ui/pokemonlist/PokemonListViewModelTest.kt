@@ -127,6 +127,7 @@ class PokemonListViewModelTest {
 
     private fun pokemon(id: Int, generation: Int?) = PokemonListItem(
         id = id,
+        pokedexNumber = id,
         name = "pokemon$id",
         imageUrl = "",
         types = listOf(PokemonType.NORMAL),

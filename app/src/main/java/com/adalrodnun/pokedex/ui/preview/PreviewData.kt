@@ -18,17 +18,25 @@ import kotlinx.coroutines.flow.flowOf
 
 val previewPokemonList: List<PokemonListUiItem> = buildList {
     add(PokemonListUiItem.Header(generation = 1))
-    repeat(5) { index ->
-        add(PokemonListUiItem.Pokemon(PokemonListItem(index + 1, "Eevee", "", listOf(PokemonType.NORMAL), 1)))
-    }
+    repeat(5) { index -> add(previewEevee(id = index + 1, generation = 1)) }
     add(PokemonListUiItem.Header(generation = 2))
-    repeat(3) { index ->
-        add(PokemonListUiItem.Pokemon(PokemonListItem(index + 152, "Eevee", "", listOf(PokemonType.NORMAL), 2)))
-    }
+    repeat(3) { index -> add(previewEevee(id = index + 152, generation = 2)) }
 }
+
+private fun previewEevee(id: Int, generation: Int) = PokemonListUiItem.Pokemon(
+    PokemonListItem(
+        id = id,
+        pokedexNumber = id,
+        name = "Eevee",
+        imageUrl = "",
+        types = listOf(PokemonType.NORMAL),
+        generation = generation,
+    )
+)
 
 val previewPokemonDetail = PokemonDetail(
     id = 133,
+    pokedexNumber = 133,
     name = "Eevee",
     imageUrl = "",
     types = listOf(PokemonType.NORMAL),

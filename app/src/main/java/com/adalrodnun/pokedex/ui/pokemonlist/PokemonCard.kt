@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.domain.model.PokemonType
+import com.adalrodnun.pokedex.ui.common.PokedexNumberChip
 import com.adalrodnun.pokedex.ui.common.PokemonImage
 import com.adalrodnun.pokedex.ui.common.PokemonTypeIcon
 import com.adalrodnun.pokedex.ui.preview.PokemonPreviewContainer
@@ -50,9 +51,16 @@ fun PokemonCard(
                 contentDescription = null,
             )
 
-            Text(
+            PokedexNumberChip(
                 modifier = Modifier
                     .padding(top = 4.dp)
+                    .align(Alignment.CenterHorizontally),
+                number = pokemonItem.pokedexNumber,
+            )
+
+            Text(
+                modifier = Modifier
+                    .padding(vertical = 4.dp)
                     .fillMaxWidth(),
                 text = pokemonItem.name,
                 fontSize = 14.sp,
@@ -61,17 +69,6 @@ fun PokemonCard(
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
-            )
-
-            Text(
-                modifier = Modifier
-                    .padding(bottom = 4.dp)
-                    .fillMaxWidth(),
-                text = "#${pokemonItem.id}",
-                fontSize = 10.sp,
-                lineHeight = 10.sp,
-                textAlign = TextAlign.Center,
-                fontWeight = FontWeight.Bold,
             )
 
             Row(
@@ -92,6 +89,7 @@ fun PokemonCardPreview() {
             modifier = Modifier.width(110.dp),
             pokemonItem = PokemonListItem(
                 id = 740,
+                pokedexNumber = 740,
                 name = "Crabominable",
                 imageUrl = "",
                 types = listOf(PokemonType.FIGHTING, PokemonType.ICE),
@@ -110,6 +108,7 @@ fun PokemonCardSingleTypePreview() {
             modifier = Modifier.width(110.dp),
             pokemonItem = PokemonListItem(
                 id = 133,
+                pokedexNumber = 133,
                 name = "Eevee",
                 imageUrl = "",
                 types = listOf(PokemonType.NORMAL),
