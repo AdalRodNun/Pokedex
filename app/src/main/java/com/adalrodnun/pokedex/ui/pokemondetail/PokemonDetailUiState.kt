@@ -3,8 +3,8 @@ package com.adalrodnun.pokedex.ui.pokemondetail
 import com.adalrodnun.pokedex.domain.model.DomainError
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
 
-data class PokemonDetailUiState(
-    val pokemon: PokemonDetail? = null,
-    val isLoading: Boolean = true,
-    val error: DomainError? = null,
-)
+sealed interface PokemonDetailUiState {
+    data object Loading : PokemonDetailUiState
+    data class Error(val error: DomainError) : PokemonDetailUiState
+    data class Success(val pokemon: PokemonDetail) : PokemonDetailUiState
+}

@@ -11,17 +11,18 @@ import com.adalrodnun.pokedex.data.paging.PokemonPagingSource
 import com.adalrodnun.pokedex.data.remote.graphql.PokemonDetailQuery
 import com.adalrodnun.pokedex.data.remote.graphql.PokemonListQuery
 import com.adalrodnun.pokedex.data.remote.graphql.type.Pokemon_bool_exp
+import com.adalrodnun.pokedex.data.paging.PokemonListResult
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
-import com.adalrodnun.pokedex.domain.model.PokemonListResult
 import com.adalrodnun.pokedex.domain.model.DomainResult
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.domain.model.PokemonQuery
 import com.adalrodnun.pokedex.domain.repository.PokemonRepository
-import com.adalrodnun.pokedex.util.Constants.PAGE_SIZE
 import com.apollographql.apollo.ApolloClient
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton
+
+private const val PAGE_SIZE = 20
 
 @Singleton
 internal class PokemonRepositoryImpl @Inject constructor(
@@ -35,7 +36,7 @@ internal class PokemonRepositoryImpl @Inject constructor(
         }.flow
     }
 
-    override suspend fun getPokemonInfo(pokemonId: Int): DomainResult<PokemonDetail> =
+    override suspend fun getPokemonDetail(pokemonId: Int): DomainResult<PokemonDetail> =
         apolloClient.query(PokemonDetailQuery(pokemonId)).execute().toPokemonDetailResult()
 
     private suspend fun fetchPokemonPage(limit: Int, offset: Int, criteria: Pokemon_bool_exp): DomainResult<PokemonListResult> =

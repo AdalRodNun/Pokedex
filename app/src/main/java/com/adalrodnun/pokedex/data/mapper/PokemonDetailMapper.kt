@@ -6,7 +6,6 @@ import com.adalrodnun.pokedex.domain.model.DomainResult
 import com.adalrodnun.pokedex.domain.model.PokemonAbility
 import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonStat
-import com.adalrodnun.pokedex.util.Constants.POKEMON_IMAGE_BASE_URL
 import com.apollographql.apollo.api.ApolloResponse
 import timber.log.Timber
 
@@ -32,7 +31,7 @@ internal fun PokemonDetailQuery.Pokemon.toDomain(): PokemonDetail? {
         id = id,
         pokedexNumber = pokemon_species_id ?: id,
         name = pokemonspecy?.pokemonspeciesnames?.firstOrNull()?.name.orEmpty(),
-        imageUrl = "$POKEMON_IMAGE_BASE_URL$id.png",
+        imageUrl = pokemonImageUrl(id),
         types = pokemontypes.mapNotNull { it.type?.name?.toPokemonType() },
         heightInMeters = height / DECI_PER_UNIT,
         weightInKilograms = weight / DECI_PER_UNIT,

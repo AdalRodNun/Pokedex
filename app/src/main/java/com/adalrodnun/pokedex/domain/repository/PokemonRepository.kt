@@ -10,5 +10,5 @@ import kotlinx.coroutines.flow.Flow
 interface PokemonRepository {
     fun getPokemonList(query: PokemonQuery): Flow<PagingData<PokemonListItem>>
 
-    suspend fun getPokemonInfo(pokemonId: Int): DomainResult<PokemonDetail>
+    suspend fun getPokemonDetail(pokemonId: Int): DomainResult<PokemonDetail>
 }

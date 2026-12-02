@@ -35,7 +35,7 @@ fun PokedexNumberChip(number: Int, modifier: Modifier = Modifier) {
 
 @PreviewLightDark
 @Composable
-fun PokedexNumberChipPreview() {
+private fun PokedexNumberChipPreview() {
     PokedexPreviewTheme {
         PokedexNumberChip(number = 133)
     }

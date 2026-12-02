@@ -3,7 +3,6 @@ package com.adalrodnun.pokedex.data.mapper
 import com.adalrodnun.pokedex.data.remote.graphql.PokemonListQuery
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
 import com.adalrodnun.pokedex.domain.model.PokemonType
-import com.adalrodnun.pokedex.util.Constants.POKEMON_IMAGE_BASE_URL
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
