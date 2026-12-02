@@ -52,13 +52,13 @@ fun PokemonDetailContent(
                 .padding(paddingValues),
             contentAlignment = Alignment.Center,
         ) {
-            when {
-                uiState.isLoading -> CircularProgressIndicator()
-                uiState.error != null -> ErrorState(
+            when (uiState) {
+                PokemonDetailUiState.Loading -> CircularProgressIndicator()
+                is PokemonDetailUiState.Error -> ErrorState(
                     error = uiState.error,
                     onRetry = { onEvent(PokemonDetailEvent.Retry) },
                 )
-                uiState.pokemon != null -> PokemonDetailInfo(pokemon = uiState.pokemon)
+                is PokemonDetailUiState.Success -> PokemonDetailInfo(pokemon = uiState.pokemon)
             }
         }
     }
@@ -69,10 +69,7 @@ fun PokemonDetailContent(
 private fun PokemonDetailContentSuccessPreview() {
     PokemonPreviewContainer {
         PokemonDetailContent(
-            uiState = PokemonDetailUiState(
-                isLoading = false,
-                pokemon = previewPokemonDetail,
-            ),
+            uiState = PokemonDetailUiState.Success(previewPokemonDetail),
             onEvent = {},
             onBack = {},
         )
@@ -84,7 +81,7 @@ private fun PokemonDetailContentSuccessPreview() {
 private fun PokemonDetailContentLoadingPreview() {
     PokedexPreviewTheme {
         PokemonDetailContent(
-            uiState = PokemonDetailUiState(isLoading = true),
+            uiState = PokemonDetailUiState.Loading,
             onEvent = {},
             onBack = {},
         )
@@ -96,7 +93,7 @@ private fun PokemonDetailContentLoadingPreview() {
 private fun PokemonDetailContentErrorPreview() {
     PokedexPreviewTheme {
         PokemonDetailContent(
-            uiState = PokemonDetailUiState(isLoading = false, error = DomainError.Network),
+            uiState = PokemonDetailUiState.Error(DomainError.Network),
             onEvent = {},
             onBack = {},
         )

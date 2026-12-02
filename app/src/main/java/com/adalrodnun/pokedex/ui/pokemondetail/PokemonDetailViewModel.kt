@@ -11,7 +11,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 @HiltViewModel(assistedFactory = PokemonDetailViewModel.Factory::class)
@@ -20,7 +19,7 @@ class PokemonDetailViewModel @AssistedInject constructor(
     private val getPokemonDetail: GetPokemonDetailUseCase,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(PokemonDetailUiState())
+    private val _uiState = MutableStateFlow<PokemonDetailUiState>(PokemonDetailUiState.Loading)
     val uiState: StateFlow<PokemonDetailUiState> = _uiState.asStateFlow()
 
     init {
@@ -29,21 +28,17 @@ class PokemonDetailViewModel @AssistedInject constructor(
 
     fun onEvent(event: PokemonDetailEvent) {
         when (event) {
-            PokemonDetailEvent.Retry -> if (!_uiState.value.isLoading) loadPokemon()
+            PokemonDetailEvent.Retry -> if (_uiState.value !is PokemonDetailUiState.Loading) loadPokemon()
         }
     }
 
     private fun loadPokemon() {
-        _uiState.update { it.copy(isLoading = true, error = null) }
+        _uiState.value = PokemonDetailUiState.Loading
 
         viewModelScope.launch {
-            when (val result = getPokemonDetail(pokemonId)) {
-                is DomainResult.Success -> _uiState.update {
-                    it.copy(pokemon = result.data, isLoading = false)
-                }
-                is DomainResult.Error -> _uiState.update {
-                    it.copy(isLoading = false, error = result.error)
-                }
+            _uiState.value = when (val result = getPokemonDetail(pokemonId)) {
+                is DomainResult.Success -> PokemonDetailUiState.Success(result.data)
+                is DomainResult.Error -> PokemonDetailUiState.Error(result.error)
             }
         }
     }

@@ -1,9 +1,6 @@
 package com.adalrodnun.pokedex.di
 
 import com.adalrodnun.pokedex.BuildConfig
-import com.adalrodnun.pokedex.util.Constants.CALL_TIMEOUT_SECONDS
-import com.adalrodnun.pokedex.util.Constants.CONNECT_TIMEOUT_SECONDS
-import com.adalrodnun.pokedex.util.Constants.READ_TIMEOUT_SECONDS
 import com.apollographql.apollo.ApolloClient
 import com.apollographql.apollo.network.okHttpClient
 import dagger.Module
@@ -14,6 +11,10 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
+
+private const val CONNECT_TIMEOUT_SECONDS = 10L
+private const val READ_TIMEOUT_SECONDS = 15L
+private const val CALL_TIMEOUT_SECONDS = 30L
 
 @Module
 @InstallIn(SingletonComponent::class)

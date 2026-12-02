@@ -20,19 +20,19 @@ class GetPokemonDetailUseCaseTest {
     @Test
     fun `GIVEN a pokemon id, WHEN invoked, THEN requests that pokemon from the repository`() = runTest {
         // Given
-        coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Success(eevee())
+        coEvery { repository.getPokemonDetail(any()) } returns DomainResult.Success(eevee())
 
         // When
         getPokemonDetail(133)
 
         // Then
-        coVerify(exactly = 1) { repository.getPokemonInfo(133) }
+        coVerify(exactly = 1) { repository.getPokemonDetail(133) }
     }
 
     @Test
     fun `GIVEN the repository succeeds, WHEN invoked, THEN returns the pokemon`() = runTest {
         // Given
-        coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Success(eevee())
+        coEvery { repository.getPokemonDetail(any()) } returns DomainResult.Success(eevee())
 
         // When
         val result = getPokemonDetail(133)
@@ -44,7 +44,7 @@ class GetPokemonDetailUseCaseTest {
     @Test
     fun `GIVEN the repository fails, WHEN invoked, THEN returns the same error`() = runTest {
         // Given
-        coEvery { repository.getPokemonInfo(any()) } returns DomainResult.Error(DomainError.NotFound)
+        coEvery { repository.getPokemonDetail(any()) } returns DomainResult.Error(DomainError.NotFound)
 
         // When
         val result = getPokemonDetail(133)

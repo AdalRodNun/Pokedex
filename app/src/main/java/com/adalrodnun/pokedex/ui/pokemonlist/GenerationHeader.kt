@@ -41,7 +41,7 @@ fun GenerationHeader(generation: Int, modifier: Modifier = Modifier) {
 
 @PreviewLightDark
 @Composable
-fun GenerationHeaderPreview() {
+private fun GenerationHeaderPreview() {
     PokedexPreviewTheme {
         GenerationHeader(generation = 1)
     }

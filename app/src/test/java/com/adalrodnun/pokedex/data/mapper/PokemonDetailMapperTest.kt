@@ -8,7 +8,6 @@ import com.adalrodnun.pokedex.domain.model.PokemonDetail
 import com.adalrodnun.pokedex.domain.model.PokemonStat
 import com.adalrodnun.pokedex.domain.model.PokemonType
 import com.adalrodnun.pokedex.domain.model.StatType
-import com.adalrodnun.pokedex.util.Constants.POKEMON_IMAGE_BASE_URL
 import com.apollographql.apollo.api.ApolloResponse
 import com.apollographql.apollo.api.Error
 import com.apollographql.apollo.exception.ApolloNetworkException

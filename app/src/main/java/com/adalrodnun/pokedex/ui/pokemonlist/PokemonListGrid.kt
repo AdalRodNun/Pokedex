@@ -104,7 +104,7 @@ fun PokemonListGrid(
 
 @PreviewLightDark
 @Composable
-fun PokemonListGridPreview() {
+private fun PokemonListGridPreview() {
     PokemonPreviewContainer {
         PokemonListGrid(
             pokemonList = rememberPreviewPagingItems(items = previewPokemonList),
@@ -115,7 +115,7 @@ fun PokemonListGridPreview() {
 
 @PreviewLightDark
 @Composable
-fun PokemonListGridAppendLoadingPreview() {
+private fun PokemonListGridAppendLoadingPreview() {
     PokemonPreviewContainer {
         PokemonListGrid(
             pokemonList = rememberPreviewPagingItems(
@@ -129,7 +129,7 @@ fun PokemonListGridAppendLoadingPreview() {
 
 @PreviewLightDark
 @Composable
-fun PokemonListGridAppendErrorPreview() {
+private fun PokemonListGridAppendErrorPreview() {
     PokemonPreviewContainer {
         PokemonListGrid(
             pokemonList = rememberPreviewPagingItems(
