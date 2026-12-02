@@ -2,6 +2,7 @@ package com.adalrodnun.pokedex.domain.usecase
 
 import androidx.paging.PagingData
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
+import com.adalrodnun.pokedex.domain.model.PokemonQuery
 import com.adalrodnun.pokedex.domain.repository.PokemonRepository
 import io.mockk.every
 import io.mockk.mockk
@@ -15,13 +16,14 @@ class GetPokemonListUseCaseTest {
     private val getPokemonList = GetPokemonListUseCase(repository)
 
     @Test
-    fun `GIVEN the repository exposes a paged list, WHEN invoked, THEN returns that same flow`() {
+    fun `GIVEN the repository exposes a paged list, WHEN invoked with a query, THEN returns the flow for that query`() {
         // Given
+        val query = PokemonQuery.Search("pika")
         val pagedList = flowOf(PagingData.empty<PokemonListItem>())
-        every { repository.getPokemonList() } returns pagedList
+        every { repository.getPokemonList(query) } returns pagedList
 
         // When
-        val result = getPokemonList()
+        val result = getPokemonList(query)
 
         // Then
         assertSame(pagedList, result)

@@ -1,5 +1,5 @@
-query PokemonList($limit: Int!, $offset: Int!) {
-    pokemon_aggregate(where: {is_default: {_eq: true}}) {
+query PokemonList($limit: Int!, $offset: Int!, $criteria: pokemon_bool_exp!) {
+    pokemon_aggregate(where: $criteria) {
         aggregate {
             count
         }
@@ -8,7 +8,7 @@ query PokemonList($limit: Int!, $offset: Int!) {
         limit: $limit
         offset: $offset
         order_by: [{pokemon_species_id: asc}, {id: asc}]
-        where: {is_default: {_eq: true}}
+        where: $criteria
     ) {
         id
         pokemon_species_id

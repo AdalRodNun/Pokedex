@@ -1,6 +1,7 @@
 package com.adalrodnun.pokedex.data.mapper
 
 import com.adalrodnun.pokedex.data.remote.graphql.PokemonListQuery
+import com.adalrodnun.pokedex.data.remote.graphql.type.Pokemon_bool_exp
 import com.adalrodnun.pokedex.domain.model.DomainError
 import com.adalrodnun.pokedex.domain.model.DomainResult
 import com.apollographql.apollo.api.ApolloResponse
@@ -12,7 +13,7 @@ import java.util.UUID
 
 class ApolloResponseMapperTest {
 
-    private val query = PokemonListQuery(limit = 20, offset = 0)
+    private val query = PokemonListQuery(limit = 20, offset = 0, criteria = Pokemon_bool_exp())
 
     @Test
     fun `GIVEN a response with data, WHEN converted, THEN returns Success with the transformed data`() {

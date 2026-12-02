@@ -16,6 +16,7 @@ fun PokemonListScreen(
 
     PokemonListContent(
         uiState = uiState,
+        searchState = viewModel.searchState,
         pokemonList = pokemonList,
         onEvent = viewModel::onEvent,
         onPokemonClick = onPokemonClick,
