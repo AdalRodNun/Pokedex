@@ -61,7 +61,7 @@ fun PokemonSearchField(
 
 @PreviewLightDark
 @Composable
-fun PokemonSearchFieldPreview() {
+private fun PokemonSearchFieldPreview() {
     PokedexPreviewTheme {
         PokemonSearchField(
             modifier = Modifier.padding(16.dp),
@@ -72,7 +72,7 @@ fun PokemonSearchFieldPreview() {
 
 @PreviewLightDark
 @Composable
-fun PokemonSearchFieldWithTextPreview() {
+private fun PokemonSearchFieldWithTextPreview() {
     PokedexPreviewTheme {
         PokemonSearchField(
             modifier = Modifier.padding(16.dp),

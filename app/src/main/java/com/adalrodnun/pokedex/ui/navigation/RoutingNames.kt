@@ -2,10 +2,10 @@ package com.adalrodnun.pokedex.ui.navigation
 
 import kotlinx.serialization.Serializable
 
-sealed class RoutingNames {
+sealed interface RoutingNames {
     @Serializable
-    object PokemonListRoute : RoutingNames()
+    data object PokemonListRoute : RoutingNames
 
     @Serializable
-    data class PokemonDetailRoute(val pokemonId: Int) : RoutingNames()
+    data class PokemonDetailRoute(val pokemonId: Int) : RoutingNames
 }

@@ -48,7 +48,7 @@ fun PokemonListTopBar(
 
 @PreviewLightDark
 @Composable
-fun PokemonListTopBarPreview() {
+private fun PokemonListTopBarPreview() {
     PokedexPreviewTheme {
         PokemonListTopBar(
             searchState = rememberTextFieldState(),

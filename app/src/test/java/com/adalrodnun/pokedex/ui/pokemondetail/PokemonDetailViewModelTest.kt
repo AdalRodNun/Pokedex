@@ -46,7 +46,7 @@ class PokemonDetailViewModelTest {
         val viewModel = viewModel()
 
         // Then
-        assertEquals(PokemonDetailUiState(isLoading = true), viewModel.uiState.value)
+        assertEquals(PokemonDetailUiState.Loading, viewModel.uiState.value)
     }
 
     @Test
@@ -59,10 +59,7 @@ class PokemonDetailViewModelTest {
         advanceUntilIdle()
 
         // Then
-        assertEquals(
-            PokemonDetailUiState(pokemon = eevee(), isLoading = false, error = null),
-            viewModel.uiState.value,
-        )
+        assertEquals(PokemonDetailUiState.Success(eevee()), viewModel.uiState.value)
     }
 
     @Test
@@ -75,14 +72,11 @@ class PokemonDetailViewModelTest {
         advanceUntilIdle()
 
         // Then
-        assertEquals(
-            PokemonDetailUiState(pokemon = null, isLoading = false, error = DomainError.NotFound),
-            viewModel.uiState.value,
-        )
+        assertEquals(PokemonDetailUiState.Error(DomainError.NotFound), viewModel.uiState.value)
     }
 
     @Test
-    fun `GIVEN a failed load, WHEN Retry succeeds, THEN shows the pokemon and clears the error`() = runTest {
+    fun `GIVEN a failed load, WHEN Retry succeeds, THEN shows the pokemon`() = runTest {
         // Given: first call fails, the second one succeeds
         coEvery { getPokemonDetail(any()) } returnsMany listOf(
             DomainResult.Error(DomainError.Network),
@@ -96,10 +90,7 @@ class PokemonDetailViewModelTest {
         advanceUntilIdle()
 
         // Then
-        assertEquals(
-            PokemonDetailUiState(pokemon = eevee(), isLoading = false, error = null),
-            viewModel.uiState.value,
-        )
+        assertEquals(PokemonDetailUiState.Success(eevee()), viewModel.uiState.value)
     }
 
     @Test
@@ -117,7 +108,7 @@ class PokemonDetailViewModelTest {
     }
 
     @Test
-    fun `GIVEN an error, WHEN Retry is sent, THEN the state goes back to loading and clears the error`() = runTest {
+    fun `GIVEN an error, WHEN Retry is sent, THEN the state goes back to loading`() = runTest {
         // Given
         coEvery { getPokemonDetail(any()) } returns DomainResult.Error(DomainError.Network)
         val viewModel = viewModel()
@@ -127,7 +118,7 @@ class PokemonDetailViewModelTest {
         viewModel.onEvent(PokemonDetailEvent.Retry)
 
         // Then
-        assertEquals(PokemonDetailUiState(isLoading = true, error = null), viewModel.uiState.value)
+        assertEquals(PokemonDetailUiState.Loading, viewModel.uiState.value)
     }
 
     @Test
@@ -145,10 +136,7 @@ class PokemonDetailViewModelTest {
         advanceUntilIdle()
 
         // Then
-        assertEquals(
-            PokemonDetailUiState(pokemon = null, isLoading = false, error = DomainError.Server),
-            viewModel.uiState.value,
-        )
+        assertEquals(PokemonDetailUiState.Error(DomainError.Server), viewModel.uiState.value)
     }
 
     private fun viewModel(pokemonId: Int = 133) =

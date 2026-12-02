@@ -7,7 +7,6 @@ import com.adalrodnun.pokedex.domain.model.DomainError
 import com.adalrodnun.pokedex.domain.model.DomainException
 import com.adalrodnun.pokedex.domain.model.DomainResult
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
-import com.adalrodnun.pokedex.domain.model.PokemonListResult
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

@@ -1,9 +1,8 @@
 package com.adalrodnun.pokedex.data.mapper
 
+import com.adalrodnun.pokedex.data.paging.PokemonListResult
 import com.adalrodnun.pokedex.data.remote.graphql.PokemonListQuery
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
-import com.adalrodnun.pokedex.domain.model.PokemonListResult
-import com.adalrodnun.pokedex.util.Constants.POKEMON_IMAGE_BASE_URL
 
 internal fun PokemonListQuery.Data.toDomain() = PokemonListResult(
     pokemonList = pokemon.map { it.toDomain() },
@@ -14,7 +13,7 @@ internal fun PokemonListQuery.Pokemon.toDomain() = PokemonListItem(
     id = id,
     pokedexNumber = pokemon_species_id ?: id,
     name = pokemonspecy?.pokemonspeciesnames?.firstOrNull()?.name.orEmpty(),
-    imageUrl = "$POKEMON_IMAGE_BASE_URL$id.png",
+    imageUrl = pokemonImageUrl(id),
     types = pokemontypes.mapNotNull { it.type?.name?.toPokemonType() },
     generation = pokemonspecy?.generation_id
 )

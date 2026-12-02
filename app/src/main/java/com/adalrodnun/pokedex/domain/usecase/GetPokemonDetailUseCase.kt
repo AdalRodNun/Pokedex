@@ -9,5 +9,5 @@ class GetPokemonDetailUseCase @Inject constructor(
     private val repository: PokemonRepository,
 ) {
     suspend operator fun invoke(pokemonId: Int): DomainResult<PokemonDetail> =
-        repository.getPokemonInfo(pokemonId)
+        repository.getPokemonDetail(pokemonId)
 }

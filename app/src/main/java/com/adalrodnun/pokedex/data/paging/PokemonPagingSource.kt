@@ -5,7 +5,6 @@ import androidx.paging.PagingState
 import com.adalrodnun.pokedex.domain.model.DomainException
 import com.adalrodnun.pokedex.domain.model.DomainResult
 import com.adalrodnun.pokedex.domain.model.PokemonListItem
-import com.adalrodnun.pokedex.domain.model.PokemonListResult
 
 internal class PokemonPagingSource(
     private val fetchPage: suspend (limit: Int, offset: Int) -> DomainResult<PokemonListResult>

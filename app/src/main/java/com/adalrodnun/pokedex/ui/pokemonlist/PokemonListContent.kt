@@ -83,7 +83,7 @@ fun PokemonListContent(
 
 @PreviewLightDark
 @Composable
-fun PokemonListContentPreview() {
+private fun PokemonListContentPreview() {
     PokemonPreviewContainer {
         PokemonListContent(
             uiState = PokemonListUiState(),
@@ -97,7 +97,7 @@ fun PokemonListContentPreview() {
 
 @PreviewLightDark
 @Composable
-fun PokemonListContentLoadingPreview() {
+private fun PokemonListContentLoadingPreview() {
     PokemonPreviewContainer {
         PokemonListContent(
             uiState = PokemonListUiState(),
@@ -111,7 +111,7 @@ fun PokemonListContentLoadingPreview() {
 
 @PreviewLightDark
 @Composable
-fun PokemonListContentErrorPreview() {
+private fun PokemonListContentErrorPreview() {
     PokemonPreviewContainer {
         PokemonListContent(
             uiState = PokemonListUiState(),
@@ -127,7 +127,7 @@ fun PokemonListContentErrorPreview() {
 
 @PreviewLightDark
 @Composable
-fun PokemonListContentNoResultsPreview() {
+private fun PokemonListContentNoResultsPreview() {
     PokemonPreviewContainer {
         PokemonListContent(
             uiState = PokemonListUiState(),

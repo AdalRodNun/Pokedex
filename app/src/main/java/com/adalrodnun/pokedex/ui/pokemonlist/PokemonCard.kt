@@ -83,7 +83,7 @@ fun PokemonCard(
 
 @PreviewLightDark
 @Composable
-fun PokemonCardPreview() {
+private fun PokemonCardPreview() {
     PokemonPreviewContainer {
         PokemonCard(
             modifier = Modifier.width(110.dp),
@@ -102,7 +102,7 @@ fun PokemonCardPreview() {
 
 @PreviewLightDark
 @Composable
-fun PokemonCardSingleTypePreview() {
+private fun PokemonCardSingleTypePreview() {
     PokemonPreviewContainer {
         PokemonCard(
             modifier = Modifier.width(110.dp),
