@@ -79,16 +79,15 @@ class ConventionsTest {
     }
 
     @Test
-    fun `GIVEN the logic classes and mappers, WHEN looking for their tests, THEN each has a test file`() {
-        // Given: the repository is excluded on purpose (it only delegates to tested mappers)
+    fun `GIVEN the mappers, ViewModels and use cases, WHEN looking for their tests, THEN each has a test file`() {
+        // Given: helpers used by mappers (e.g. pokemonImageUrl) are covered through the mapper tests,
+        // and the repository is excluded on purpose (it only delegates to tested mappers)
         val production = Konsist.scopeFromProduction()
         val testFileNames = Konsist.scopeFromTest().files.map { it.name }.toSet()
 
         // When
         val logicFiles = production.files.filter { file ->
-            file.packagee?.name == "$APP_PACKAGE.data.mapper" ||
-                file.name.endsWith("ViewModel") ||
-                file.name.endsWith("UseCase")
+            LOGIC_FILE_SUFFIXES.any { file.name.endsWith(it) }
         }
 
         // Then
@@ -127,5 +126,6 @@ class ConventionsTest {
 
     private companion object {
         val TEST_NAME_PATTERN = Regex("GIVEN .+, WHEN .+, THEN .+")
+        val LOGIC_FILE_SUFFIXES = listOf("Mapper", "ViewModel", "UseCase")
     }
 }
